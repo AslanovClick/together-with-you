@@ -1,0 +1,12 @@
+# Apache side of Cityhost hosting (nginx in front may serve static files itself;
+# its cache time is set in the hosting panel, see README).
+<IfModule mod_headers.c>
+  # Built files carry a content hash in their name, so they never change
+  <FilesMatch "\.[A-Za-z0-9_-]{8,}\.(m?js|css|webp|avif|jpe?g|png|svg|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # Pages change whenever the fund saves something in the admin
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

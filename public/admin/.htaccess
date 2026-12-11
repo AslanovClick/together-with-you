@@ -1,0 +1,5 @@
+# The admin is not for search engines; config.yml must reach editors right after a change
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex"
+  Header set Cache-Control "no-cache"
+</IfModule>
