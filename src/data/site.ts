@@ -26,7 +26,7 @@ const general = schemas.general.parse(generalData);
 
 export const seoTitle = general.seoTitle;
 export const org = { ...general.org, phoneHref: phoneHref(general.org.phone) };
-export const socials = general.socials;
+export const socials = general.socials ?? [];
 export const instagramUrl = findInstagramUrl(socials);
 export const cta = general.cta;
 // Section anchors are fixed; the editor changes only the labels.
@@ -65,7 +65,7 @@ export const projects = {
   items: projectsJson.items.map((p) => ({
     ...p,
     image: img(p.image),
-    links: p.links.map((l) => ({ label: l.label ?? (l.kind === 'other' ? '' : linkLabels[l.kind]), url: l.url })),
+    links: (p.links ?? []).map((l) => ({ label: l.label ?? (l.kind === 'other' ? '' : linkLabels[l.kind]), url: l.url })),
   })),
 };
 
@@ -83,6 +83,7 @@ const growthJson = schemas.growth.parse(growthData);
 // **…** in list items marks the key facts shown in bold; an item with a pdf gets a viewer button.
 export const growth = {
   ...growthJson,
+  capacity: growthJson.capacity.map((c) => ({ ...c, items: c.items ?? [] })),
   documents: growthJson.documents.map((d) => ({ ...d, thumb: img(d.thumb) })),
   reports: growthJson.reports.map((r) => ({ ...r, thumb: img(r.thumb) })),
 };

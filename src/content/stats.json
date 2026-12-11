@@ -8,6 +8,7 @@
     {
       "value": 20,
       "label": "реалізованих проєктів",
+      "note": false,
       "accent": "blue"
     },
     {
@@ -27,16 +28,19 @@
     {
       "value": 14,
       "label": "партнерів",
+      "note": false,
       "accent": "blue"
     },
     {
       "value": 4,
       "label": "роки роботи у громадському секторі",
+      "note": false,
       "accent": "yellow"
     },
     {
       "value": 7,
       "label": "залучених учасників та членів організації",
+      "note": false,
       "accent": "coral"
     }
   ],

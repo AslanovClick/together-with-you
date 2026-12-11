@@ -1,0 +1,723 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# Admin for the landing page (Sveltia CMS). One entry per file in src/content/.
+# Field names and required/optional must match src/data/schema.ts: tests/admin-config.test.ts checks it.
+# Labels and hints are for the fund's editor, so they are Ukrainian and free of technical words.
+backend:
+  name: github
+  repo: AslanovClick/together-with-you
+  branch: main
+media_folder: src/assets/media
+public_folder: /src/assets/media
+media_libraries:
+  all:
+    # 10 MB per image; PDF fields raise it to 20 MB
+    max_file_size: 10485760
+    transformations:
+      raster_image:
+        format: webp
+        quality: 85
+        width: 2400
+        height: 2400
+output:
+  omit_empty_optional_fields: true
+
+collections:
+  - name: sections
+    label: Розділи сайту
+    label_singular: Розділ
+    description: Тексти, фото та документи головної сторінки. Після збереження сайт оновиться за кілька хвилин.
+    files:
+      - name: general
+        label: Загальне та контакти
+        file: src/content/general.json
+        fields:
+          - name: seoTitle
+            label: Назва сторінки в пошуку
+            hint: Що показують Google і вкладка браузера.
+            widget: string
+          - name: org
+            label: Фонд і контакти
+            widget: object
+            fields:
+              - { name: name, label: Назва фонду, widget: string }
+              - { name: shortLegalName, label: Скорочена офіційна назва (у самому низу сторінки), widget: string }
+              - { name: description, label: Короткий опис фонду (у футері та для пошуку), widget: text }
+              - { name: edrpou, label: Код ЄДРПОУ, widget: string }
+              - { name: phone, label: Телефон, hint: 'Як показувати на сайті, наприклад +380 63 730 23 05', widget: string }
+              - { name: email, label: Електронна пошта, widget: string }
+              - { name: address, label: Повна адреса (у контактах), widget: string }
+              - { name: addressShort, label: Коротка адреса (у футері), widget: string }
+              - { name: location, label: Місце (над головним заголовком), widget: string }
+              - name: mapUrl
+                label: Посилання на карту
+                hint: Відкрийте адресу в Google Maps і скопіюйте посилання з адресного рядка.
+                widget: string
+                pattern: ['^https://\S+$', 'Посилання має починатися з https://']
+          - name: socials
+            label: Соцмережі
+            label_singular: соцмережу
+            hint: Порожнє посилання ховає іконку. Без Instagram зникнуть кнопки, що ведуть в Instagram.
+            widget: list
+            required: false
+            summary: '{{name}}'
+            fields:
+              - { name: name, label: Назва (її озвучує програма для незрячих), widget: string }
+              - name: icon
+                label: Соцмережа
+                widget: select
+                options:
+                  - { label: Instagram, value: instagram }
+                  - { label: Facebook, value: facebook }
+                  - { label: Telegram, value: telegram }
+                  - { label: Viber, value: viber }
+                  - { label: YouTube, value: youtube }
+              - name: url
+                label: Посилання
+                widget: string
+                required: false
+                pattern: ['^https://\S+$', 'Посилання має починатися з https://']
+          - name: nav
+            label: Пункти меню
+            widget: object
+            fields:
+              - { name: about, label: «Про нас», widget: string, pattern: ['^[\s\S]{0,20}$', 'Не більше 20 символів'] }
+              - { name: directions, label: «Напрями», widget: string, pattern: ['^[\s\S]{0,20}$', 'Не більше 20 символів'] }
+              - { name: projects, label: «Проєкти», widget: string, pattern: ['^[\s\S]{0,20}$', 'Не більше 20 символів'] }
+              - { name: news, label: «Актуальне», widget: string, pattern: ['^[\s\S]{0,20}$', 'Не більше 20 символів'] }
+              - { name: contacts, label: «Контакти», widget: string, pattern: ['^[\s\S]{0,20}$', 'Не більше 20 символів'] }
+          - name: cta
+            label: Кнопка «Підтримати»
+            widget: object
+            fields:
+              - name: support
+                label: Повний напис (головний екран, мобільне меню, футер)
+                widget: string
+                pattern: ['^[\s\S]{0,20}$', 'Не більше 20 символів']
+              - name: supportShort
+                label: Короткий напис (у шапці сайту)
+                widget: string
+                pattern: ['^[\s\S]{0,20}$', 'Не більше 20 символів']
+
+      - name: hero
+        label: Головний екран
+        file: src/content/hero.json
+        fields:
+          - { name: titleLine1, label: Заголовок — перша частина, widget: string }
+          - { name: titleLine2, label: Заголовок — виділене закінчення, widget: string }
+          - { name: lead, label: Опис під заголовком, widget: text }
+          - name: ctaJoin
+            label: Напис другої кнопки («Як долучитися»)
+            widget: string
+            pattern: ['^[\s\S]{0,20}$', 'Не більше 20 символів']
+          - name: note
+            label: Плашка з кількістю учасників
+            widget: object
+            fields:
+              - { name: number, label: Число, widget: string, pattern: ['^[\s\S]{0,10}$', 'Не більше 10 символів'] }
+              - { name: text, label: Підпис після числа, widget: string, pattern: ['^[\s\S]{0,30}$', 'Не більше 30 символів'] }
+          - name: photoAlt
+            label: Опис фото для незрячих
+            hint: Один опис для всіх фото на головному екрані.
+            widget: string
+          - name: photos
+            label: Фото в колах
+            hint: Фото в кожному колі змінюються по черзі.
+            widget: object
+            fields:
+              - name: main
+                label: Велике коло
+                label_singular: фото
+                widget: list
+                min: 1
+                field: &heroPhoto
+                  name: photo
+                  label: Фото
+                  hint: Горизонтальне фото, від 1200 px завширшки.
+                  widget: image
+                  choose_url: false
+              - { name: small, label: Середнє коло, label_singular: фото, widget: list, min: 1, field: *heroPhoto }
+              - { name: tiny, label: Мале коло, label_singular: фото, widget: list, min: 1, field: *heroPhoto }
+
+      - name: about
+        label: Про нас
+        file: src/content/about.json
+        fields:
+          - &eyebrow { name: eyebrow, label: Надзаголовок (маленький напис над заголовком), widget: string }
+          - &title { name: title, label: Заголовок, widget: string }
+          - { name: lead, label: Опис під заголовком, widget: text }
+          - name: thesis
+            label: Цитата під описом
+            hint: Виділіть жирним слова, які треба підкреслити.
+            widget: richtext
+            buttons: [bold]
+            modes: [rich_text]
+            editor_components: []
+            minimal: true
+          - name: cta
+            label: Напис кнопки (веде в Instagram)
+            widget: string
+            pattern: ['^[\s\S]{0,30}$', 'Не більше 30 символів']
+          - name: moreTitle
+            label: Напис, що розгортає історію фонду
+            widget: string
+            pattern: ['^[\s\S]{0,30}$', 'Не більше 30 символів']
+          - name: more
+            label: Історія фонду
+            label_singular: абзац
+            widget: list
+            field: { name: paragraph, label: Абзац, widget: text }
+          - name: team
+            label: Фото команди
+            widget: object
+            fields:
+              - name: photo
+                label: Фото
+                hint: Горизонтальне фото, від 1200 px завширшки.
+                widget: image
+                choose_url: false
+              - { name: alt, label: Опис фото для незрячих, widget: string }
+              - name: people
+                label: Підписи під фото (зліва направо)
+                label_singular: людину
+                widget: list
+                summary: '{{name}} — {{role}}'
+                fields:
+                  - { name: name, label: Ім’я, widget: string, pattern: ['^[\s\S]{0,10}$', 'Не більше 10 символів'] }
+                  - { name: role, label: Роль, widget: string, pattern: ['^[\s\S]{0,30}$', 'Не більше 30 символів'] }
+          - { name: missionLabel, label: Напис над місією, widget: string }
+          - name: mission
+            label: Місія
+            hint: Виділіть жирним фразу, яку треба підсвітити. Прапорець стане після останнього слова.
+            widget: richtext
+            buttons: [bold]
+            modes: [rich_text]
+            editor_components: []
+            minimal: true
+
+      - name: audiences
+        label: Для кого
+        file: src/content/audiences.json
+        fields:
+          - &head
+            name: head
+            label: Заголовок розділу
+            widget: object
+            fields:
+              - *eyebrow
+              - *title
+              - { name: lead, label: Опис під заголовком, widget: text, required: false }
+          - name: items
+            label: Картки (рівно 5)
+            label_singular: картку
+            widget: list
+            allow_add: false
+            allow_remove: false
+            min: 5
+            max: 5
+            summary: '{{title}}'
+            fields:
+              - { name: title, label: Заголовок, widget: string, pattern: ['^[\s\S]{0,60}$', 'Не більше 60 символів'] }
+              - &cardText { name: text, label: Текст, widget: text }
+              - &icon
+                name: icon
+                label: Іконка
+                widget: select
+                options:
+                  - { label: Повітряна кулька, value: balloon }
+                  - { label: Ракета, value: rocketLaunch }
+                  - { label: Троє людей, value: usersThree }
+                  - { label: Схід сонця, value: sunHorizon }
+                  - { label: Рукостискання, value: handshake }
+                  - { label: Конфеті, value: confetti }
+                  - { label: Лампочка, value: lightbulb }
+                  - { label: Парк, value: park }
+                  - { label: Сувій, value: scroll }
+                  - { label: Рука із серцем, value: handHeart }
+                  - { label: Дитячий візок, value: babyCarriage }
+                  - { label: Випускна шапка, value: graduationCap }
+                  - { label: Печатка з галочкою, value: sealCheck }
+                  - { label: Графік зростання, value: chartLineUp }
+                  - { label: Усмішка, value: smiley }
+                  - { label: Половинка серця, value: heartHalf }
+                  - { label: Документ, value: fileText }
+                  - { label: Будівлі, value: buildings }
+              - &accent
+                name: accent
+                label: Колір
+                widget: select
+                options:
+                  - { label: Синій, value: blue }
+                  - { label: Жовтий, value: yellow }
+                  - { label: Кораловий, value: coral }
+                  - { label: Фіолетовий, value: violet }
+
+      - name: directions
+        label: Що робимо
+        file: src/content/directions.json
+        fields:
+          - *head
+          - name: items
+            label: Напрями
+            label_singular: напрям
+            widget: list
+            min: 1
+            summary: '{{title}}'
+            fields:
+              - { name: title, label: Заголовок, widget: string, pattern: ['^[\s\S]{0,40}$', 'Не більше 40 символів'] }
+              - *cardText
+              - *icon
+              - *accent
+
+      - name: stats
+        label: Цифри
+        file: src/content/stats.json
+        fields:
+          - *head
+          - name: items
+            label: Цифри в колах (рівно 6)
+            label_singular: цифру
+            widget: list
+            allow_add: false
+            allow_remove: false
+            min: 6
+            max: 6
+            summary: '{{value}}{{suffix}} {{label}}'
+            fields:
+              - { name: value, label: Число, widget: number, value_type: int, min: 0 }
+              - name: suffix
+                label: Знак після числа (наприклад +)
+                widget: string
+                required: false
+                pattern: ['^[\s\S]{0,10}$', 'Не більше 10 символів']
+              - { name: label, label: Підпис, widget: string, pattern: ['^[\s\S]{0,60}$', 'Не більше 60 символів'] }
+              - name: note
+                label: Позначити зірочкою (*)
+                hint: Зірочка відсилає до примітки під текстом розділу.
+                widget: boolean
+                required: false
+                default: false
+              - *accent
+          - { name: note, label: Примітка до зірочки, widget: string }
+
+      - name: projects
+        label: Проєкти
+        file: src/content/projects.json
+        fields:
+          - *head
+          - name: items
+            label: Проєкти
+            label_singular: проєкт
+            hint: На сайті проєкти йдуть у тому ж порядку, що тут. Новий додається нагору; перетягніть, щоб змінити порядок.
+            widget: list
+            add_to_top: true
+            collapsed: true
+            summary: '{{title}} ({{year}})'
+            fields:
+              - { name: title, label: Назва, widget: string, pattern: ['^[\s\S]{0,110}$', 'Не більше 110 символів'] }
+              - { name: year, label: Рік, hint: За роками працює фільтр над проєктами., widget: number, value_type: int, min: 2000, max: 2100 }
+              - name: body
+                label: Опис
+                label_singular: абзац
+                hint: Перший абзац видно на картці, решту — коли відкрити проєкт.
+                widget: list
+                min: 1
+                field: { name: paragraph, label: Абзац, widget: text }
+              - name: links
+                label: Посилання «Більше інформації»
+                label_singular: посилання
+                widget: list
+                required: false
+                summary: '{{label}} {{url}}'
+                fields:
+                  - name: kind
+                    label: Куди веде
+                    widget: select
+                    options:
+                      - { label: Instagram, value: instagram }
+                      - { label: Facebook, value: facebook }
+                      - { label: Інше (вкажіть напис), value: other }
+                  - name: label
+                    label: Напис на кнопці
+                    hint: Обов’язково для «Інше». Для Instagram і Facebook — лише якщо потрібен інший напис.
+                    widget: string
+                    required: false
+                    pattern: ['^[\s\S]{0,30}$', 'Не більше 30 символів']
+                  - name: url
+                    label: Посилання
+                    widget: string
+                    pattern: ['^https://\S+$', 'Посилання має починатися з https://']
+              - name: image
+                label: Фото
+                hint: Горизонтальне фото, від 1200 px завширшки.
+                widget: image
+                choose_url: false
+
+      - name: gallery
+        label: Життя спільноти
+        file: src/content/gallery.json
+        fields:
+          - *head
+          - name: photos
+            label: Фото в каруселі
+            label_singular: фото
+            widget: list
+            min: 1
+            collapsed: true
+            summary: '{{caption}}'
+            fields:
+              - name: image
+                label: Фото
+                hint: Від 1200 px по довшій стороні.
+                widget: image
+                choose_url: false
+              - name: caption
+                label: Підпис під фото
+                widget: string
+                required: false
+                pattern: ['^[\s\S]{0,120}$', 'Не більше 120 символів']
+
+      - name: growth
+        label: Розвиток і звітність
+        file: src/content/growth.json
+        fields:
+          - *head
+          - { name: teamTitle, label: Заголовок блоку «Команда», widget: string, pattern: ['^[\s\S]{0,40}$', 'Не більше 40 символів'] }
+          - name: team
+            label: Картки команди (рівно 3)
+            label_singular: картку
+            widget: list
+            allow_add: false
+            allow_remove: false
+            min: 3
+            max: 3
+            summary: '{{title}}'
+            fields:
+              - { name: title, label: Заголовок, widget: string, pattern: ['^[\s\S]{0,30}$', 'Не більше 30 символів'] }
+              - *icon
+              - *accent
+              - name: items
+                label: Пункти
+                label_singular: пункт
+                widget: list
+                field:
+                  name: item
+                  label: Пункт
+                  hint: Жирним виділяйте головне.
+                  widget: richtext
+                  buttons: [bold]
+                  modes: [rich_text]
+                  editor_components: []
+                  minimal: true
+              - name: shown
+                label: Скільки пунктів показувати одразу
+                hint: Решта розгортається кнопкою «Показати всі». Порожньо — 5.
+                widget: number
+                value_type: int
+                min: 1
+                required: false
+              - name: chips
+                label: Показувати пункти як плашки
+                widget: boolean
+                required: false
+                default: false
+          - { name: capacityTitle, label: Заголовок блоку «Організаційна спроможність», widget: string, pattern: ['^[\s\S]{0,40}$', 'Не більше 40 символів'] }
+          - name: capacity
+            label: Картки спроможності (рівно 4)
+            label_singular: картку
+            widget: list
+            allow_add: false
+            allow_remove: false
+            min: 4
+            max: 4
+            summary: '{{title}}'
+            fields:
+              - { name: title, label: Заголовок, widget: string, pattern: ['^[\s\S]{0,30}$', 'Не більше 30 символів'] }
+              - *icon
+              - *accent
+              - name: items
+                label: Пункти
+                label_singular: пункт
+                widget: list
+                required: false
+                summary: '{{text}}'
+                fields:
+                  - name: text
+                    label: Текст
+                    hint: Жирним виділяйте головне.
+                    widget: richtext
+                    buttons: [bold]
+                    modes: [rich_text]
+                    editor_components: []
+                    minimal: true
+                  - name: pdf
+                    label: Документ PDF
+                    hint: Додає кнопку «Переглянути документ».
+                    widget: file
+                    required: false
+                    accept: application/pdf,.pdf
+                    media_folder: /public/docs
+                    public_folder: /docs
+                    choose_url: false
+                    media_libraries: { all: { max_file_size: 20971520 } }
+                  - name: pdfTitle
+                    label: Назва документа (у вікні перегляду)
+                    hint: Обов’язково, якщо додано PDF.
+                    widget: string
+                    required: false
+                    pattern: ['^[\s\S]{0,50}$', 'Не більше 50 символів']
+              - name: list
+                label: Перелік у рамці
+                widget: object
+                required: false
+                fields:
+                  - { name: title, label: Заголовок, widget: string, pattern: ['^[\s\S]{0,30}$', 'Не більше 30 символів'] }
+                  - name: items
+                    label: Пункти
+                    label_singular: пункт
+                    widget: list
+                    field: { name: item, label: Пункт, widget: string }
+                  - { name: note, label: Примітка під переліком, widget: text, required: false }
+          - { name: docsTitle, label: Заголовок блоку документів, widget: string, pattern: ['^[\s\S]{0,40}$', 'Не більше 40 символів'] }
+          - { name: docsLead, label: Опис блоку документів, widget: text }
+          - name: documents
+            label: Документи
+            label_singular: документ
+            widget: list
+            collapsed: true
+            summary: '{{kind}}: {{title}}'
+            fields:
+              - { name: kind, label: Тип (плашка над документом), widget: string, pattern: ['^[\s\S]{0,20}$', 'Не більше 20 символів'] }
+              - { name: title, label: Назва, widget: string, pattern: ['^[\s\S]{0,50}$', 'Не більше 50 символів'] }
+              - { name: meta, label: Підпис під назвою, widget: string, pattern: ['^[\s\S]{0,90}$', 'Не більше 90 символів'] }
+              - &docThumb
+                name: thumb
+                label: Обкладинка
+                hint: Зображення першої сторінки документа, вертикальне.
+                widget: image
+                choose_url: false
+              - name: pdf
+                label: Документ PDF
+                hint: Файл відкривається у вікні перегляду на сайті.
+                widget: file
+                accept: application/pdf,.pdf
+                media_folder: /public/docs
+                public_folder: /docs
+                choose_url: false
+                media_libraries: { all: { max_file_size: 20971520 } }
+          - { name: reportsTitle, label: Заголовок картки річних звітів, widget: string, pattern: ['^[\s\S]{0,40}$', 'Не більше 40 символів'] }
+          - { name: reportsLead, label: Опис картки річних звітів, widget: text }
+          - name: reports
+            label: Річні звіти
+            label_singular: звіт
+            widget: list
+            summary: '{{year}}'
+            fields:
+              - { name: year, label: Рік, widget: string, pattern: ['^[\s\S]{0,10}$', 'Не більше 10 символів'] }
+              - name: pdf
+                label: Документ PDF
+                hint: Файл звіту.
+                widget: file
+                accept: application/pdf,.pdf
+                media_folder: /public/docs
+                public_folder: /docs
+                choose_url: false
+                media_libraries: { all: { max_file_size: 20971520 } }
+              - *docThumb
+              - name: folderUrl
+                label: Посилання на папку з додатковими матеріалами
+                widget: string
+                required: false
+                pattern: ['^https://\S+$', 'Посилання має починатися з https://']
+
+      - name: partners
+        label: Партнери
+        file: src/content/partners.json
+        fields:
+          - *head
+          - name: items
+            label: Партнери
+            label_singular: партнера
+            hint: Порядок тут — порядок логотипів на сайті.
+            widget: list
+            collapsed: true
+            summary: '{{name}}'
+            fields:
+              - { name: name, label: Назва, widget: string, pattern: ['^[\s\S]{0,70}$', 'Не більше 70 символів'] }
+              - name: logo
+                label: Логотип
+                hint: PNG із прозорим фоном.
+                widget: image
+                choose_url: false
+              - name: scale
+                label: Розмір логотипа, %
+                hint: Якщо логотип здається завеликим поруч з іншими, зменшіть (30–100). Порожньо — 100.
+                widget: number
+                value_type: int
+                min: 30
+                max: 100
+                required: false
+
+      - name: support
+        label: Підтримати
+        file: src/content/support.json
+        fields:
+          - *head
+          - name: online
+            label: Онлайн-внесок
+            widget: object
+            fields:
+              - { name: title, label: Заголовок, widget: string, pattern: ['^[\s\S]{0,20}$', 'Не більше 20 символів'] }
+              - name: steps
+                label: Кроки
+                label_singular: крок
+                widget: list
+                min: 1
+                field: { name: step, label: Крок, widget: string }
+              - { name: chooseLabel, label: Напис над кнопками банків, widget: string, pattern: ['^[\s\S]{0,30}$', 'Не більше 30 символів'] }
+              - { name: privatUrl, label: Посилання на оплату ПриватБанку, widget: string, pattern: ['^https://\S+$', 'Посилання має починатися з https://'] }
+              - { name: monoUrl, label: Посилання на банку monobank, widget: string, pattern: ['^https://\S+$', 'Посилання має починатися з https://'] }
+          - name: trust
+            label: Блок про прозорість
+            hint: Обидва посилання ведуть до документів на цій сторінці.
+            widget: object
+            fields:
+              - { name: auditTitle, label: Заголовок про аудит, widget: string, pattern: ['^[\s\S]{0,30}$', 'Не більше 30 символів'] }
+              - { name: auditLink, label: Напис посилання про аудит, widget: string, pattern: ['^[\s\S]{0,30}$', 'Не більше 30 символів'] }
+              - { name: reportsTitle, label: Заголовок про звіти, widget: string, pattern: ['^[\s\S]{0,30}$', 'Не більше 30 символів'] }
+              - { name: reportsLink, label: Напис посилання про звіти, widget: string, pattern: ['^[\s\S]{0,30}$', 'Не більше 30 символів'] }
+          - name: requisites
+            label: Реквізити
+            widget: object
+            fields:
+              - { name: title, label: Заголовок, widget: string, pattern: ['^[\s\S]{0,20}$', 'Не більше 20 символів'] }
+              - name: items
+                label: Рядки реквізитів
+                label_singular: рядок
+                widget: list
+                summary: '{{label}}: {{value}}'
+                fields:
+                  - { name: label, label: Назва, widget: string, pattern: ['^[\s\S]{0,30}$', 'Не більше 30 символів'] }
+                  - { name: value, label: Значення, hint: Порожньо — на сайті буде напис «уточнюється»., widget: string, required: false }
+              - { name: pending, label: 'Напис, коли значення ще немає', widget: string, pattern: ['^[\s\S]{0,20}$', 'Не більше 20 символів'] }
+          - name: business
+            label: Блок для бізнесу
+            widget: object
+            fields:
+              - { name: title, label: Заголовок, widget: string, pattern: ['^[\s\S]{0,40}$', 'Не більше 40 символів'] }
+              - { name: text, label: Текст, widget: text }
+              - { name: button, label: Напис кнопки, widget: string, pattern: ['^[\s\S]{0,20}$', 'Не більше 20 символів'] }
+              - { name: emailSubject, label: 'Тема листа, який відкриє кнопка', widget: string }
+
+      - name: news
+        label: Актуальне
+        file: src/content/news.json
+        fields:
+          - *head
+          - { name: newsTab, label: Напис вкладки новин, widget: string, pattern: ['^[\s\S]{0,30}$', 'Не більше 30 символів'] }
+          - { name: mediaTab, label: Напис вкладки «Медіа про нас», widget: string, pattern: ['^[\s\S]{0,30}$', 'Не більше 30 символів'] }
+          - { name: allLink, label: Напис кнопки під новинами (веде в Instagram), widget: string, pattern: ['^[\s\S]{0,40}$', 'Не більше 40 символів'] }
+          - name: posts
+            label: Новини
+            label_singular: новину
+            widget: list
+            add_to_top: true
+            collapsed: true
+            summary: '{{title}}'
+            fields:
+              - { name: tag, label: Мітка, widget: string, pattern: ['^[\s\S]{0,20}$', 'Не більше 20 символів'] }
+              - { name: title, label: Заголовок, widget: string, pattern: ['^[\s\S]{0,90}$', 'Не більше 90 символів'] }
+              - { name: text, label: Текст, widget: text }
+              - { name: date, label: 'Дата (як показати, наприклад «Червень 2026»)', widget: string, required: false, pattern: ['^[\s\S]{0,20}$', 'Не більше 20 символів'] }
+              - name: image
+                label: Фото
+                hint: Горизонтальне фото, від 1200 px завширшки. Можна без фото.
+                widget: image
+                required: false
+                choose_url: false
+              - { name: url, label: Посилання на допис, widget: string, pattern: ['^https://\S+$', 'Посилання має починатися з https://'] }
+          - name: media
+            label: Медіа про нас
+            label_singular: публікацію
+            hint: Тип («Відео · YouTube», «Стаття») визначається за посиланням автоматично.
+            widget: list
+            add_to_top: true
+            collapsed: true
+            summary: '{{source}}: {{title}}'
+            fields:
+              - { name: source, label: Видання, widget: string, pattern: ['^[\s\S]{0,50}$', 'Не більше 50 символів'] }
+              - { name: title, label: Заголовок, widget: string, pattern: ['^[\s\S]{0,200}$', 'Не більше 200 символів'] }
+              - { name: url, label: Посилання, widget: string, pattern: ['^https://\S+$', 'Посилання має починатися з https://'] }
+
+      - name: join
+        label: Долучайтеся
+        file: src/content/join.json
+        fields:
+          - *head
+          - name: roles
+            label: Картки (рівно 4)
+            label_singular: картку
+            widget: list
+            allow_add: false
+            allow_remove: false
+            min: 4
+            max: 4
+            summary: '{{title}}'
+            fields:
+              - { name: title, label: Заголовок, widget: string, pattern: ['^[\s\S]{0,30}$', 'Не більше 30 символів'] }
+              - *cardText
+              - { name: cta, label: Напис кнопки, widget: string, pattern: ['^[\s\S]{0,30}$', 'Не більше 30 символів'] }
+              - *icon
+              - *accent
+              - name: action
+                label: Що робить кнопка
+                widget: select
+                options:
+                  - { label: Відкрити Instagram, value: instagram }
+                  - { label: Написати листа, value: email }
+                  - { label: Перейти до блоку «Підтримати», value: support }
+                  - { label: Інше посилання, value: link }
+              - { name: emailSubject, label: Тема листа (для «Написати листа»), widget: string, required: false }
+              - name: url
+                label: Посилання (для «Інше посилання»)
+                widget: string
+                required: false
+                pattern: ['^https://\S+$', 'Посилання має починатися з https://']
+          - name: contacts
+            label: Контакти
+            hint: Самі телефон, пошта й адреса — у розділі «Загальне та контакти».
+            widget: object
+            fields:
+              - { name: title, label: Заголовок, widget: string, pattern: ['^[\s\S]{0,30}$', 'Не більше 30 символів'] }
+              - { name: lead, label: Текст під заголовком, widget: text }
+              - { name: phoneLabel, label: Підпис телефону, widget: string, pattern: ['^[\s\S]{0,20}$', 'Не більше 20 символів'] }
+              - { name: emailLabel, label: Підпис пошти, widget: string, pattern: ['^[\s\S]{0,20}$', 'Не більше 20 символів'] }
+              - { name: addressLabel, label: Підпис адреси, widget: string, pattern: ['^[\s\S]{0,20}$', 'Не більше 20 символів'] }
+
+      - name: footer
+        label: Футер
+        file: src/content/footer.json
+        fields:
+          - { name: sectionsTitle, label: Заголовок колонки меню, widget: string, pattern: ['^[\s\S]{0,20}$', 'Не більше 20 символів'] }
+          - { name: documentsLink, label: Напис посилання на документи, widget: string, pattern: ['^[\s\S]{0,30}$', 'Не більше 30 символів'] }
+          - { name: contactsTitle, label: Заголовок колонки контактів, widget: string, pattern: ['^[\s\S]{0,20}$', 'Не більше 20 символів'] }
+          - name: privacy
+            label: Політика конфіденційності
+            hint: Посилання з’явиться в самому низу, коли додано документ або посилання.
+            widget: object
+            fields:
+              - { name: label, label: Напис, widget: string, pattern: ['^[\s\S]{0,40}$', 'Не більше 40 символів'] }
+              - name: url
+                label: Посилання на сторінку
+                widget: string
+                required: false
+                pattern: ['^https://\S+$', 'Посилання має починатися з https://']
+              - name: pdf
+                label: Документ PDF
+                hint: Або завантажте документ PDF.
+                widget: file
+                required: false
+                accept: application/pdf,.pdf
+                media_folder: /public/docs
+                public_folder: /docs
+                choose_url: false
+                media_libraries: { all: { max_file_size: 20971520 } }

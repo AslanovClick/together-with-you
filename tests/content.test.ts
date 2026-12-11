@@ -105,3 +105,17 @@ test('optional fields of news, requisites and partners can be omitted', () => {
   partners.items = [{ name: 'Партнер', logo: partners.items[0].logo }];
   schemas.partners.parse(partners);
 });
+
+// The admin can't save an empty required list, so lists that may be empty are optional
+// (and an emptied optional field is left out of the JSON altogether).
+test('lists that may be empty can be left out', () => {
+  const general = structuredClone(load('general.json'));
+  delete general.socials;
+  schemas.general.parse(general);
+  const projects = loadProjects();
+  delete projects.items[0].links;
+  schemas.projects.parse(projects);
+  const growth = structuredClone(load('growth.json'));
+  delete growth.capacity[0].items;
+  schemas.growth.parse(growth);
+});

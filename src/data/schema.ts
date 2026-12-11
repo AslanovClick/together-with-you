@@ -36,7 +36,7 @@ const general = z.object({
     location: text,
     mapUrl: httpsUrl,
   }),
-  socials: z.array(z.object({ name: text, icon: z.enum(socialIcons), url: httpsUrl.optional() })),
+  socials: z.array(z.object({ name: text, icon: z.enum(socialIcons), url: httpsUrl.optional() })).optional(),
   nav: z.object({
     about: text.max(20),
     directions: text.max(20),
@@ -127,7 +127,7 @@ const projects = z.object({
       title: text.max(110),
       year: z.number().int().min(2000).max(2100),
       body: z.array(text).min(1),
-      links: z.array(projectLink),
+      links: z.array(projectLink).optional(),
       image: imagePath,
     }),
   ),
@@ -166,7 +166,7 @@ const growth = z.object({
         title: text.max(30),
         icon: z.enum(cardIcons),
         accent: z.enum(accents),
-        items: z.array(capacityItem),
+        items: z.array(capacityItem).optional(),
         list: z.object({ title: text.max(30), items: z.array(text), note: text.optional() }).optional(),
       }),
     )
