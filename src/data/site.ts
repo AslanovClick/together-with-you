@@ -2,23 +2,16 @@
 // (only agreed typo fixes); `null` hides an item on the page.
 import type { ImageMetadata } from 'astro';
 import type { IconName } from './icons';
+import { img } from './media';
 
-import team from '../assets/photos/team-project.jpg';
-
-// Photos are kept in folders; the glob imports them all in file-name order.
-type Mods = Record<string, { default: ImageMetadata }>;
-const sorted = (mods: Mods) =>
-  Object.keys(mods)
-    .sort()
-    .map((k) => mods[k].default);
-const heroPhotos = sorted(import.meta.glob('../assets/photos/hero/*.jpg', { eager: true }));
-const lifePhotos = sorted(import.meta.glob('../assets/photos/life2/*.jpg', { eager: true }));
-const projectFiles: Mods = import.meta.glob('../assets/photos/projects/*.jpg', { eager: true });
-const cover = (slug: string) => projectFiles[`../assets/photos/projects/${slug}.jpg`].default;
-const logoFiles: Mods = import.meta.glob('../assets/partners/*.png', { eager: true });
-const logo = (slug: string) => logoFiles[`../assets/partners/${slug}.png`].default;
-const docFiles: Mods = import.meta.glob('../assets/docs/{audit-2024,certificate-*,annual-report-*}.jpg', { eager: true });
-const docThumb = (slug: string) => docFiles[`../assets/docs/${slug}.jpg`].default;
+const asset = (file: string) => img(`/src/assets/media/${file}`);
+const team = asset('team.jpg');
+const two = (n: number) => String(n).padStart(2, '0');
+const heroPhotos = Array.from({ length: 17 }, (_, i) => asset(`hero-${two(i + 1)}.jpg`));
+const lifePhotos = Array.from({ length: 34 }, (_, i) => asset(`life-${two(i + 1)}.jpg`));
+const cover = (slug: string) => asset(`project-${slug}.jpg`);
+const logo = (slug: string) => asset(`partner-${slug}.png`);
+const docThumb = (slug: string) => asset(`doc-${slug}.jpg`);
 
 export type Accent = 'blue' | 'yellow' | 'coral' | 'violet';
 
@@ -61,7 +54,7 @@ export const nav = [
   { label: 'Контакти', href: '#contacts' },
 ];
 
-// Hero photos by file number (see src/assets/photos/hero): wide group shots go to the big circle.
+// Hero photos by file number (see src/assets/media/hero-NN.jpg): wide group shots go to the big circle.
 const heroAlt = 'Фото з заходів фонду «Спільно з тобою»';
 const heroSet = (nums: number[]) => nums.map((n) => ({ src: heroPhotos[n - 1], alt: heroAlt }));
 
@@ -570,7 +563,7 @@ export const capacity: { title: string; icon: IconName; accent: Accent; items: C
   },
 ];
 
-// PDFs live in public/docs; the thumbnails (first page) are in src/assets/docs.
+// PDFs live in public/docs; the thumbnails (first page) are src/assets/media/doc-*.jpg.
 export type Doc = { kind: string; title: string; meta: string; thumb: ImageMetadata; pdf: string };
 export const documents: Doc[] = [
   {
