@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { org } from '../data/site';
+import { org, seoTitle } from '../data/site';
 
 interface Props {
   title?: string;
@@ -8,7 +8,7 @@ interface Props {
 }
 
 const {
-  title = `${org.name} — благодійний фонд у Лиманівці`,
+  title = seoTitle,
   description = org.description,
 } = Astro.props;
 ---

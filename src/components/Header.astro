@@ -1,7 +1,7 @@
 ---
 import logo from '../assets/logo/logo-horizontal.svg';
 import Icon from './Icon.astro';
-import { nav, org, socials } from '../data/site';
+import { cta, nav, org, socials } from '../data/site';
 ---
 
 <header class="header" data-header>
@@ -20,7 +20,7 @@ import { nav, org, socials } from '../data/site';
 
     <a class="btn btn--sm header__cta" href="#support">
       <Icon name="heart" size={18} />
-      Підтримати
+      {cta.supportShort}
     </a>
 
     <button class="header__burger" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
@@ -54,7 +54,7 @@ import { nav, org, socials } from '../data/site';
       <!-- Last, so it sits at the bottom of the screen within thumb reach -->
       <a class="btn mobile-menu__cta" href="#support" data-menu-link>
         <Icon name="heart" size={18} />
-        Підтримати фонд
+        {cta.support}
       </a>
     </div>
   </div>

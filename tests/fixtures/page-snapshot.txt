@@ -948,7 +948,5 @@ spilnoztobou@gmail.com
 @href https://youtube.com/@spilnoztobou
 @aria-label YouTube
 © 2026 БО «БФ «Спільно з тобою» · ЄДРПОУ 45576917
-@href #
-Політика конфіденційності
 Дизайн та розробка
 @alt Колір

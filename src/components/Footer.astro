@@ -2,9 +2,10 @@
 import logoSvg from '../assets/logo/logo-horizontal-white.svg?raw';
 import Icon from './Icon.astro';
 import kolir from '../assets/credits/kolir.svg';
-import { nav, org, socials } from '../data/site';
+import { cta, footer, nav, org, socials } from '../data/site';
 
 const year = new Date().getFullYear();
+const privacyHref = footer.privacy.url ?? footer.privacy.pdf;
 // Inlined rather than loaded as <img>: the lazy-loaded file failed to show in some browsers.
 const logo = logoSvg.replace(/<svg[^>]*?>/, (tag) =>
   tag
@@ -21,20 +22,20 @@ const logo = logoSvg.replace(/<svg[^>]*?>/, (tag) =>
         <p>{org.description}</p>
         <a class="btn btn--light btn--sm" href="#support">
           <Icon name="heart" size={16} />
-          Підтримати фонд
+          {cta.support}
         </a>
       </div>
 
       <nav class="footer__col" aria-label="Навігація у футері">
-        <h2>Розділи</h2>
+        <h2>{footer.sectionsTitle}</h2>
         <ul>
           {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
-          <li><a href="#documents">Документи та звіти</a></li>
+          <li><a href="#documents">{footer.documentsLink}</a></li>
         </ul>
       </nav>
 
       <div class="footer__col">
-        <h2>Контакти</h2>
+        <h2>{footer.contactsTitle}</h2>
         <ul>
           <li><a href={org.phoneHref}>{org.phone}</a></li>
           <li><a href={`mailto:${org.email}`}>{org.email}</a></li>
@@ -51,8 +52,7 @@ const logo = logoSvg.replace(/<svg[^>]*?>/, (tag) =>
     <div class="footer__bottom">
       <p>© {year} {org.shortLegalName}{org.edrpou && <> · ЄДРПОУ {org.edrpou}</>}</p>
       <div class="footer__meta">
-        <!-- TODO: privacy policy page -->
-        <a href="#">Політика конфіденційності</a>
+        {privacyHref && <a href={privacyHref} target="_blank" rel="noopener">{footer.privacy.label}</a>}
         <p class="footer__credit">
           Дизайн та розробка
           <img src={kolir.src} alt="Колір" width="54" height="20" loading="lazy" />

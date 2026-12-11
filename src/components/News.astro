@@ -102,12 +102,14 @@ const tabs = [
       )}
     </div>
 
-    <div class="news__more" data-reveal>
-      <a class="btn btn--ghost" href={instagramUrl} target="_blank" rel="noopener">
-        Усі новини та можливості
-        <Icon name="arrowUpRight" size={18} />
-      </a>
-    </div>
+    {instagramUrl && (
+      <div class="news__more" data-reveal>
+        <a class="btn btn--ghost" href={instagramUrl} target="_blank" rel="noopener">
+          Усі новини та можливості
+          <Icon name="arrowUpRight" size={18} />
+        </a>
+      </div>
+    )}
   </div>
 </section>
 

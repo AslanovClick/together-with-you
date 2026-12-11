@@ -14,10 +14,12 @@ import { about, instagramUrl } from '../data/site';
         <blockquote class="about__thesis">
           <p>Не просто «підтримуємо громаду», а <strong>розвиваємо її разом</strong>.</p>
         </blockquote>
-        <a class="btn" href={instagramUrl} target="_blank" rel="noopener">
-          Дізнатися про фонд
-          <Icon name="arrowUpRight" size={18} class="icon--move" />
-        </a>
+        {instagramUrl && (
+          <a class="btn" href={instagramUrl} target="_blank" rel="noopener">
+            Дізнатися про фонд
+            <Icon name="arrowUpRight" size={18} class="icon--move" />
+          </a>
+        )}
       </div>
 
       <figure class="team" data-reveal style={`--d:1; aspect-ratio: ${about.team.photo.width} / ${about.team.photo.height}`}>

@@ -3,6 +3,11 @@
 import type { ImageMetadata } from 'astro';
 import type { IconName } from './icons';
 import { img } from './media';
+import type { Accent } from './options';
+import { schemas } from './schema';
+import { findInstagramUrl, phoneHref } from '../lib/links';
+import generalJson from '../content/general.json';
+import footerJson from '../content/footer.json';
 
 const asset = (file: string) => img(`/src/assets/media/${file}`);
 const team = asset('team.jpg');
@@ -13,48 +18,24 @@ const cover = (slug: string) => asset(`project-${slug}.jpg`);
 const logo = (slug: string) => asset(`partner-${slug}.png`);
 const docThumb = (slug: string) => asset(`doc-${slug}.jpg`);
 
-export type Accent = 'blue' | 'yellow' | 'coral' | 'violet';
+export type { Accent } from './options';
 
-export const org = {
-  name: 'Спільно з тобою',
-  legalName: 'Благодійна організація «Благодійний фонд «Спільно з тобою»',
-  shortLegalName: 'БО «БФ «Спільно з тобою»',
-  description:
-    'Благодійний фонд із Лиманівки, який разом із громадою створює можливості для розвитку, спілкування, навчання та позитивних змін.',
-  founded: '08.04.2024',
-  edrpou: '45576917',
-  phone: '+380 63 730 23 05',
-  phoneHref: 'tel:+380637302305',
-  email: 'spilnoztobou@gmail.com',
-  address: 'Харківська область, с-ще Лиманівка, вул. Слобожанська, 53',
-  addressShort: 'с-ще Лиманівка, вул. Слобожанська, 53',
-  location: 'Лиманівка, Лозівська громада',
-  mapUrl: 'https://www.google.com/maps/search/?api=1&query=%D0%9B%D0%B8%D0%BC%D0%B0%D0%BD%D1%96%D0%B2%D0%BA%D0%B0%2C+%D0%B2%D1%83%D0%BB.+%D0%A1%D0%BB%D0%BE%D0%B1%D0%BE%D0%B6%D0%B0%D0%BD%D1%81%D1%8C%D0%BA%D0%B0+53',
-};
+const general = schemas.general.parse(generalJson);
 
-export const instagramUrl = 'https://www.instagram.com/spilnoztobou';
-
-export const socials: { name: string; icon: IconName; url: string | null }[] = [
-  { name: 'Instagram', icon: 'instagram', url: instagramUrl },
-  { name: 'Facebook', icon: 'facebook', url: 'https://www.facebook.com/share/19PvrqQU83/' },
-  { name: 'Telegram', icon: 'telegram', url: 'https://t.me/spilnoztobou' },
-  {
-    name: 'Viber',
-    icon: 'viber',
-    url: 'https://invite.viber.com/?g2=AQAqccxxLBey91NiPBRXm9MtrcUfuGLXYzrHh347LIGaNMFIpMUy3qVNTA012TRM',
-  },
-  { name: 'YouTube', icon: 'youtube', url: 'https://youtube.com/@spilnoztobou' },
-];
-
+export const seoTitle = general.seoTitle;
+export const org = { ...general.org, phoneHref: phoneHref(general.org.phone) };
+export const socials = general.socials;
+export const instagramUrl = findInstagramUrl(socials);
+export const cta = general.cta;
 export const nav = [
-  { label: 'Про нас', href: '#about' },
-  { label: 'Напрями', href: '#directions' },
-  { label: 'Проєкти', href: '#projects' },
-  { label: 'Актуальне', href: '#news' },
-  { label: 'Контакти', href: '#contacts' },
+  { label: general.nav.about, href: '#about' },
+  { label: general.nav.directions, href: '#directions' },
+  { label: general.nav.projects, href: '#projects' },
+  { label: general.nav.news, href: '#news' },
+  { label: general.nav.contacts, href: '#contacts' },
 ];
+export const footer = schemas.footer.parse(footerJson);
 
-// Hero photos by file number (see src/assets/media/hero-NN.jpg): wide group shots go to the big circle.
 const heroAlt = 'Фото з заходів фонду «Спільно з тобою»';
 const heroSet = (nums: number[]) => nums.map((n) => ({ src: heroPhotos[n - 1], alt: heroAlt }));
 
@@ -733,7 +714,7 @@ export const roles: { title: string; text: string; cta: string; href: string; ic
     title: 'Учасник чи учасниця',
     text: 'Приходьте на заходи, майстер-класи та зустрічі у просторі — для будь-якого віку.',
     cta: 'Стежити за анонсами',
-    href: instagramUrl,
+    href: instagramUrl ?? '#contacts',
     icon: 'smiley',
     accent: 'yellow',
   },
