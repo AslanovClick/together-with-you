@@ -1,0 +1,125 @@
+{
+  "head": {
+    "eyebrow": "Актуальне",
+    "title": "Новини, події та можливості"
+  },
+  "newsTab": "Новини та можливості",
+  "mediaTab": "Медіа про нас",
+  "allLink": "Усі новини та можливості",
+  "posts": [
+    {
+      "tag": "Розвиток",
+      "title": "Фонд успішно пройшов комплексну перевірку Philanthropy in Ukraine",
+      "text": "Отримали сертифікат третього рівня та увійшли до каталогу перевірених організацій платформи.",
+      "date": "Червень 2026",
+      "image": "/src/assets/media/doc-certificate-philanthropy.jpg",
+      "url": "https://www.instagram.com/p/DZu0FPJt3T7/"
+    },
+    {
+      "tag": "Ініціатива",
+      "title": "«Лиманівські оптимісти» відновили спортивний майданчик",
+      "text": "Команда підлітків перемогла в пітчингу «Лідери та Лідерки змін» і впорядкувала територію майданчика для всього селища.",
+      "image": "/src/assets/media/project-optimists.jpg",
+      "url": "https://www.facebook.com/share/p/1BzTkiazjq/"
+    },
+    {
+      "tag": "Для дорослих",
+      "title": "«Спільно тут»: пів року творчості й нових навичок",
+      "text": "Цифрова грамотність, майстер-класи та активне дозвілля для жителів селища від 18 років.",
+      "image": "/src/assets/media/project-spilno-tut.jpg",
+      "url": "https://www.instagram.com/reel/DTVbItDiCgR/"
+    }
+  ],
+  "media": [
+    {
+      "source": "ТРК «Вектор»",
+      "title": "Тренажери для всіх: у Лиманівці відкрили спортмайданчик",
+      "url": "https://youtu.be/5Rm7ntGGo3Q"
+    },
+    {
+      "source": "ТРК «Вектор»",
+      "title": "БУРчик у Лиманівці: разом зробили простір безпечнішим",
+      "url": "https://youtu.be/cc-U7vaBxQY"
+    },
+    {
+      "source": "ТРК «Вектор»",
+      "title": "У Лиманівці молодь презентувала власні проєкти на пітчингу",
+      "url": "https://youtu.be/EUgId2SBgL4"
+    },
+    {
+      "source": "ТРК «Лозова»",
+      "title": "У Лиманівці волонтери допомагають дітям прикрашати селище, а літнім – користуватися гаджетами",
+      "url": "https://www.facebook.com/share/v/1D96nQnWvr/"
+    },
+    {
+      "source": "ТРК «Лозова»",
+      "title": "Молодь з Лиманівки збирається через фестиваль ознайомити її мешканців з історією рідного селища.",
+      "url": "https://www.facebook.com/share/v/1CJwWKtRU8/"
+    },
+    {
+      "source": "ТРК «Вектор»",
+      "title": "Традиції, єдність і розвиток: як молодь Лиманівки провела свято Івана Купала",
+      "url": "https://youtu.be/XNduhQqqcv4"
+    },
+    {
+      "source": "Хмарочос",
+      "title": "Урбанрух «У міста є Я» провів V хвилю конкурсу урбаністичних проєктів серед підлітків",
+      "url": "https://hmarochos.kiev.ua/2026/06/25/urbanruh-u-mista-ye-ya-proviv-v-hvylyu-konkursu-urbanistychnyh-proyektiv-sered-pidlitkiv/"
+    },
+    {
+      "source": "Медіа «#ШоТам»",
+      "title": "Як переселенка створила хаб для дітей в Лозівській громаді",
+      "url": "https://www.youtube.com/watch?v=n3MzhEai69Q"
+    },
+    {
+      "source": "24 канал",
+      "title": "Дають можливість бути дітьми: жінки-переселенки створили благодійний фонд на Харківщині",
+      "url": "https://24tv.ua/trends24/harkivskiy-oblasti-zrobili-hab-dlya-ditey-yak-vin-pratsyuye_n2642458"
+    },
+    {
+      "source": "Слобідський край",
+      "title": "Знайти себе і повірити у власні сили: на Харківщині переселенки змінюють життя дітей ВПО",
+      "url": "https://www.slk.kh.ua/oblast-online/lozivskij-rajon/ritm-uspihu-ak-pereselenki-dopomagaut-ditam-lozivskoi-gromadi-rozvivati-vminna-ta-navicki.html"
+    },
+    {
+      "source": "Медіа «Люк»",
+      "title": "Жіноче здоров’я, культура і андеграунд, простір для підлітків, спорт. Які харківські проєкти отримали дофінансування завдяки програмі від «Моє місто»",
+      "url": "https://lyuk.media/news/business-support/"
+    },
+    {
+      "source": "ТРК «Лозова»",
+      "title": "У селищі Лиманівка Лозівської громади відкрили оновлений молодіжний простір",
+      "url": "https://youtu.be/1CrSIHnxP20"
+    },
+    {
+      "source": "ТРК «Вектор»",
+      "title": "Соціальний проєкт для дітей Лозівщини від БФ «Спільно з тобою»",
+      "url": "https://youtu.be/LaiDrhdu5xg"
+    },
+    {
+      "source": "ТРК «Вектор»",
+      "title": "Завдяки волонтерам у Смирнівці з’явився новий молодіжний простір",
+      "url": "https://youtu.be/knsqbXjzguY"
+    },
+    {
+      "source": "Лозівська міська територіальна громада",
+      "title": "У Лиманівці встановлено Серце для збору пластикових кришечок, а Новоіванівський старостинський округ долучився до екоініціативи!",
+      "url": "https://www.facebook.com/share/p/1B9FW1o3rN/"
+    },
+    {
+      "source": "Радіо «Терра»",
+      "title": "Де в Лозівській громаді добре?",
+      "url": "https://www.facebook.com/share/v/1Z1K1gyFSY/"
+    },
+    {
+      "source": "ТРК «Вектор»",
+      "title": "У Лиманівці продовжує роботу простір «Спільно з тобою»",
+      "url": "https://www.facebook.com/share/v/1cwg4n5CHW/"
+    },
+    {
+      "source": "ТРК «Вектор»",
+      "title": "Ініціатива молоді: у Лиманівці хочуть облаштувати спортмайданчик",
+      "url": "https://youtu.be/UxTIIH753PQ"
+    }
+  ]
+}

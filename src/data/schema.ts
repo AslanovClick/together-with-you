@@ -2,7 +2,7 @@
 // The site build parses every file with these, so a broken edit fails the build with a clear message.
 // No .transform()/.default(): tests/admin-config.test.ts walks these schemas to match the admin fields.
 import { z } from 'astro/zod';
-import { accents, cardIcons, projectLinkKinds, socialIcons } from './options.ts';
+import { accents, cardIcons, projectLinkKinds, roleActions, socialIcons } from './options.ts';
 
 /** An image uploaded through the admin: always lands in src/assets/media. */
 export const imagePath = z.string().regex(/^\/src\/assets\/media\/[^/]+\.(jpe?g|png|webp|avif)$/i);
@@ -181,6 +181,89 @@ const growth = z.object({
   reports: z.array(z.object({ year: text.max(10), pdf: pdfPath, thumb: imagePath, folderUrl: httpsUrl.optional() })),
 });
 
-export const schemas = { general, footer, hero, about, audiences, directions, stats, projects, gallery, growth };
+const partners = z.object({
+  head: sectionHead,
+  items: z.array(z.object({ name: text.max(70), logo: imagePath, scale: z.number().int().min(30).max(100).optional() })),
+});
+
+const support = z.object({
+  head: sectionHead,
+  online: z.object({
+    title: text.max(20),
+    steps: z.array(text).min(1),
+    chooseLabel: text.max(30),
+    privatUrl: httpsUrl,
+    monoUrl: httpsUrl,
+  }),
+  trust: z.object({ auditTitle: text.max(30), auditLink: text.max(30), reportsTitle: text.max(30), reportsLink: text.max(30) }),
+  requisites: z.object({
+    title: text.max(20),
+    items: z.array(z.object({ label: text.max(30), value: text.optional() })),
+    pending: text.max(20),
+  }),
+  business: z.object({ title: text.max(40), text, button: text.max(20), emailSubject: text }),
+});
+
+const news = z.object({
+  head: sectionHead,
+  newsTab: text.max(30),
+  mediaTab: text.max(30),
+  allLink: text.max(40),
+  posts: z.array(
+    z.object({
+      tag: text.max(20),
+      title: text.max(90),
+      text,
+      date: text.max(20).optional(),
+      image: imagePath.optional(),
+      url: httpsUrl,
+    }),
+  ),
+  media: z.array(z.object({ source: text.max(50), title: text.max(200), url: httpsUrl })),
+});
+
+const role = z
+  .object({
+    title: text.max(30),
+    text,
+    cta: text.max(30),
+    icon: z.enum(cardIcons),
+    accent: z.enum(accents),
+    action: z.enum(roleActions),
+    emailSubject: text.optional(),
+    url: httpsUrl.optional(),
+  })
+  .superRefine((r, ctx) => {
+    if (r.action === 'link' && !r.url) ctx.addIssue({ code: 'custom', path: ['url'], message: 'Вкажіть посилання для кнопки' });
+  });
+
+const join = z.object({
+  head: sectionHead,
+  roles: z.array(role).length(fixedCounts['join.roles']),
+  contacts: z.object({
+    title: text.max(30),
+    lead: text,
+    phoneLabel: text.max(20),
+    emailLabel: text.max(20),
+    addressLabel: text.max(20),
+  }),
+});
+
+export const schemas = {
+  general,
+  footer,
+  hero,
+  about,
+  audiences,
+  directions,
+  stats,
+  projects,
+  gallery,
+  growth,
+  partners,
+  support,
+  news,
+  join,
+};
 
 export type Content = { [K in keyof typeof schemas]: z.infer<(typeof schemas)[K]> };

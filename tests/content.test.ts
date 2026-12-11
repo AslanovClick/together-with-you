@@ -85,3 +85,23 @@ test('optional fields of projects, gallery and reports can be omitted', () => {
   delete growth.reports[0].folderUrl;
   schemas.growth.parse(growth);
 });
+
+test('role with link action needs a url', () => {
+  const data = structuredClone(load('join.json'));
+  data.roles[0] = { ...data.roles[0], action: 'link' };
+  assert.equal(schemas.join.safeParse(data).success, false);
+  data.roles[0].url = 'https://x';
+  schemas.join.parse(data);
+});
+
+test('optional fields of news, requisites and partners can be omitted', () => {
+  const news = structuredClone(load('news.json'));
+  news.posts = [{ tag: 'Тег', title: 'Заголовок', text: 'Текст', url: 'https://x' }];
+  schemas.news.parse(news);
+  const support = structuredClone(load('support.json'));
+  support.requisites.items = [{ label: 'IBAN' }];
+  schemas.support.parse(support);
+  const partners = structuredClone(load('partners.json'));
+  partners.items = [{ name: 'Партнер', logo: partners.items[0].logo }];
+  schemas.partners.parse(partners);
+});

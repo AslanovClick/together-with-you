@@ -6,13 +6,14 @@ import { partners } from '../data/site';
 <section class="section partners" id="partners">
   <div class="container">
     <div class="section-head section-head--center" data-reveal>
-      <span class="eyebrow">Партнери</span>
-      <h2>Нам довіряють і з нами працюють</h2>
+      <span class="eyebrow">{partners.head.eyebrow}</span>
+      <h2>{partners.head.title}</h2>
+      {partners.head.lead && <p>{partners.head.lead}</p>}
     </div>
 
     <ul class="partners__grid">
-      {partners.map((p, i) => (
-        <li data-reveal style={`--d:${i % 5}${p.scale ? `; --s:${p.scale}` : ''}`} title={p.name}>
+      {partners.items.map((p, i) => (
+        <li data-reveal style={`--d:${i % 5}${p.scale ? `; --s:${p.scale / 100}` : ''}`} title={p.name}>
           <Image src={p.logo} alt={p.name} widths={[240, 480]} sizes="200px" />
         </li>
       ))}

@@ -1,11 +1,12 @@
 ---
 import Icon from './Icon.astro';
-import { org, roles, socials } from '../data/site';
+import { join, org, socials } from '../data/site';
+import { mailto } from '../lib/links.ts';
 
 const contacts = [
-  { label: 'Телефон', value: org.phone, href: org.phoneHref, icon: 'phone' as const, accent: 'yellow' },
-  { label: 'Email', value: org.email, href: `mailto:${org.email}`, icon: 'envelope' as const, accent: 'coral' },
-  { label: 'Адреса простору', value: org.address, href: org.mapUrl, icon: 'mapPin' as const, accent: 'violet', external: true },
+  { label: join.contacts.phoneLabel, value: org.phone, href: org.phoneHref, icon: 'phone' as const, accent: 'yellow' },
+  { label: join.contacts.emailLabel, value: org.email, href: mailto(org.email), icon: 'envelope' as const, accent: 'coral' },
+  { label: join.contacts.addressLabel, value: org.address, href: org.mapUrl, icon: 'mapPin' as const, accent: 'violet', external: true },
 ];
 ---
 
@@ -16,38 +17,37 @@ const contacts = [
 
   <div class="container">
     <div class="section-head" data-reveal>
-      <span class="eyebrow">Долучайтеся</span>
-      <h2>Долучайтеся до спільноти</h2>
-      <p>
-        Ви можете долучитися як учасник, волонтер, партнер, благодійник або просто людина, якій важливо, що
-        відбувається поруч.
-      </p>
+      <span class="eyebrow">{join.head.eyebrow}</span>
+      <h2>{join.head.title}</h2>
+      {join.head.lead && <p>{join.head.lead}</p>}
     </div>
 
     <ul class="roles">
-      {roles.map((r, i) => (
+      {join.roles.map((r, i) => (
         <li class="role" data-accent={r.accent} data-reveal style={`--d:${i}`}>
           <div class="card-head">
             <span class="badge"><Icon name={r.icon} /></span>
             <h3>{r.title}</h3>
           </div>
           <p>{r.text}</p>
-          <a
-            class="link-arrow"
-            href={r.href}
-            {...(r.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}
-          >
-            {r.cta}
-            <Icon name="arrowRight" size={16} />
-          </a>
+          {r.href && (
+            <a
+              class="link-arrow"
+              href={r.href}
+              {...(r.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}
+            >
+              {r.cta}
+              <Icon name="arrowRight" size={16} />
+            </a>
+          )}
         </li>
       ))}
     </ul>
 
     <div class="contacts" id="contacts">
       <div class="contacts__intro" data-reveal>
-        <h2>Будьмо на зв’язку</h2>
-        <p>Пишіть, телефонуйте або приходьте у простір — ми завжди раді знайомству.</p>
+        <h2>{join.contacts.title}</h2>
+        <p>{join.contacts.lead}</p>
         <div class="socials">
           {socials.filter((s) => s.url).map((s) => (
             <a href={s.url!} target="_blank" rel="noopener" aria-label={s.name}>

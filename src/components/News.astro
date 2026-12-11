@@ -1,7 +1,9 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import { instagramUrl, media, posts } from '../data/site';
+import { instagramUrl, news } from '../data/site';
+
+const { posts, media } = news;
 
 const MEDIA_SHOWN = 8;
 
@@ -14,8 +16,8 @@ const kindOf = (url: string): Kind => {
   return { label: 'Стаття', icon: 'article' };
 };
 const tabs = [
-  { id: 'news', label: 'Новини та можливості' },
-  { id: 'media', label: 'Медіа про нас' },
+  { id: 'news', label: news.newsTab },
+  { id: 'media', label: news.mediaTab },
 ];
 ---
 
@@ -23,8 +25,9 @@ const tabs = [
   <div class="container">
     <div class="news__head">
       <div class="section-head" data-reveal>
-        <span class="eyebrow">Актуальне</span>
-        <h2>Новини, події та можливості</h2>
+        <span class="eyebrow">{news.head.eyebrow}</span>
+        <h2>{news.head.title}</h2>
+        {news.head.lead && <p>{news.head.lead}</p>}
       </div>
       <div class="pills" role="tablist" aria-label="Розділи" data-reveal data-tabs>
         {tabs.map((t, i) => (
@@ -105,7 +108,7 @@ const tabs = [
     {instagramUrl && (
       <div class="news__more" data-reveal>
         <a class="btn btn--ghost" href={instagramUrl} target="_blank" rel="noopener">
-          Усі новини та можливості
+          {news.allLink}
           <Icon name="arrowUpRight" size={18} />
         </a>
       </div>

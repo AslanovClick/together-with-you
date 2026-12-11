@@ -1,0 +1,70 @@
+{
+  "head": {
+    "eyebrow": "Партнери",
+    "title": "Нам довіряють і з нами працюють"
+  },
+  "items": [
+    {
+      "name": "ІСАР Єднання",
+      "logo": "/src/assets/media/partner-isar.png"
+    },
+    {
+      "name": "Фонд Українських НУО",
+      "logo": "/src/assets/media/partner-unf.png"
+    },
+    {
+      "name": "Моє місто",
+      "logo": "/src/assets/media/partner-moye-misto.png",
+      "scale": 70
+    },
+    {
+      "name": "БФ «Єдність та сила»",
+      "logo": "/src/assets/media/partner-unity-strength.png"
+    },
+    {
+      "name": "ГО «БУР»",
+      "logo": "/src/assets/media/partner-bur.png",
+      "scale": 78
+    },
+    {
+      "name": "RAZOM for Ukraine",
+      "logo": "/src/assets/media/partner-razom.png"
+    },
+    {
+      "name": "Фонд громади Харкова «Толока»",
+      "logo": "/src/assets/media/partner-toloka.png"
+    },
+    {
+      "name": "ГО «Сьогодні про майбутнє»",
+      "logo": "/src/assets/media/partner-spz.png"
+    },
+    {
+      "name": "ГО «Український Червоний Хрест Лозівського району»",
+      "logo": "/src/assets/media/partner-red-cross.png"
+    },
+    {
+      "name": "БФ «Разом з Кернел»",
+      "logo": "/src/assets/media/partner-razom-kernel.png"
+    },
+    {
+      "name": "KERNEL",
+      "logo": "/src/assets/media/partner-kernel.png"
+    },
+    {
+      "name": "Лозівська молодіжна рада",
+      "logo": "/src/assets/media/partner-youth-council.png"
+    },
+    {
+      "name": "Лозівська міська територіальна громада",
+      "logo": "/src/assets/media/partner-lozova.png"
+    },
+    {
+      "name": "Управління культури Лозівської міської ради",
+      "logo": "/src/assets/media/partner-culture.png"
+    },
+    {
+      "name": "Урбанрух «У міста є Я»",
+      "logo": "/src/assets/media/partner-urbanrukh.png"
+    }
+  ]
+}

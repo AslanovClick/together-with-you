@@ -1,41 +1,37 @@
 ---
 import Icon from './Icon.astro';
 import { org, support } from '../data/site';
+import { mailto } from '../lib/links.ts';
 
-const filled = support.requisites.filter((r) => r.value);
+const filled = support.requisites.items.filter((r) => r.value);
 const copyAll = filled.map((r) => `${r.label}: ${r.value}`).join('\n');
 ---
 
 <section class="section support" id="support">
   <div class="container">
     <div class="section-head section-head--center" data-reveal>
-      <span class="eyebrow">Підтримати фонд</span>
-      <h2>Підтримайте те, що ми створюємо разом</h2>
-      <p>
-        Ваша підтримка допомагає нам продовжувати роботу, створювати нові можливості для громади та розвивати простір
-        для людей різного віку.
-      </p>
+      <span class="eyebrow">{support.head.eyebrow}</span>
+      <h2>{support.head.title}</h2>
+      {support.head.lead && <p>{support.head.lead}</p>}
     </div>
 
     <div class="support__card" data-reveal style="--d:1">
       <div class="pay">
         <!-- Payments go through the bank's own form; the amount is entered there -->
         <div class="pay__main">
-          <h3>Онлайн-внесок</h3>
+          <h3>{support.online.title}</h3>
           <ol class="steps">
-            <li><span>1</span>Оберіть ПриватБанк або monobank — відкриється сторінка оплати.</li>
-            <li><span>2</span>Вкажіть суму внеску.</li>
-            <li><span>3</span>Підтвердіть платіж.</li>
+            {support.online.steps.map((step, i) => <li><span>{i + 1}</span>{step}</li>)}
           </ol>
           <div class="pay__choose">
-            <p class="pay__label" id="pay-label">Підтримати через:</p>
+            <p class="pay__label" id="pay-label">{support.online.chooseLabel}</p>
             <div class="pay__actions" role="group" aria-labelledby="pay-label">
-              <a class="btn pay__submit pay__submit--privat" href={support.payUrl} target="_blank" rel="noopener" aria-label="Підтримати через ПриватБанк">
+              <a class="btn pay__submit pay__submit--privat" href={support.online.privatUrl} target="_blank" rel="noopener" aria-label="Підтримати через ПриватБанк">
                 <span class="pay__logo"><img src="/privatbank.png" alt="" width="32" height="32" /></span>
                 <span>ПриватБанк</span>
                 <Icon name="arrowUpRight" size={18} class="icon--move" />
               </a>
-              <a class="btn pay__submit pay__submit--mono" href={support.monoUrl} target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="Підтримати через monobank">
+              <a class="btn pay__submit pay__submit--mono" href={support.online.monoUrl} target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="Підтримати через monobank">
                 <span class="pay__logo"><img src="/mono-m.png" alt="" width="28" height="19" /></span>
                 <span>monobank</span>
                 <Icon name="arrowUpRight" size={18} class="icon--move" />
@@ -49,24 +45,24 @@ const copyAll = filled.map((r) => `${r.label}: ${r.value}`).join('\n');
           <li>
             <span class="badge" data-accent="blue"><Icon name="sealCheck" size={22} /></span>
             <div>
-              <h3>Незалежний аудит</h3>
-              <a class="link-arrow" href="#documents">Висновок аудитора <Icon name="arrowRight" size={16} /></a>
+              <h3>{support.trust.auditTitle}</h3>
+              <a class="link-arrow" href="#documents">{support.trust.auditLink} <Icon name="arrowRight" size={16} /></a>
             </div>
           </li>
           <li>
             <span class="badge" data-accent="violet"><Icon name="fileText" size={22} /></span>
             <div>
-              <h3>Відкриті звіти</h3>
-              <a class="link-arrow" href="#documents">Річні звіти <Icon name="arrowRight" size={16} /></a>
+              <h3>{support.trust.reportsTitle}</h3>
+              <a class="link-arrow" href="#documents">{support.trust.reportsLink} <Icon name="arrowRight" size={16} /></a>
             </div>
           </li>
         </ul>
       </div>
 
       <div class="bank" id="requisites">
-        <h3>Реквізити фонду</h3>
+        <h3>{support.requisites.title}</h3>
         <dl>
-          {support.requisites.map((r) => (
+          {support.requisites.items.map((r) => (
             <div class="req">
               <dt>{r.label}</dt>
               <dd>
@@ -79,7 +75,7 @@ const copyAll = filled.map((r) => `${r.label}: ${r.value}`).join('\n');
                     </button>
                   </>
                 ) : (
-                  <span class="req__pending">уточнюється</span>
+                  <span class="req__pending">{support.requisites.pending}</span>
                 )}
               </dd>
             </div>
@@ -96,11 +92,11 @@ const copyAll = filled.map((r) => `${r.label}: ${r.value}`).join('\n');
     <div class="partner-strip" data-accent="yellow" data-reveal style="--d:2">
       <span class="badge"><Icon name="buildings" /></span>
       <div>
-        <h3>Для бізнесу та великих донорів</h3>
-        <p>Партнерства, спонсорство заходів, ґранти — розкажемо, як можемо діяти разом.</p>
+        <h3>{support.business.title}</h3>
+        <p>{support.business.text}</p>
       </div>
-      <a class="btn btn--ghost btn--sm" href={`mailto:${org.email}?subject=${encodeURIComponent('Підтримка фонду')}`}>
-        Написати нам
+      <a class="btn btn--ghost btn--sm" href={mailto(org.email, support.business.emailSubject)}>
+        {support.business.button}
         <Icon name="arrowRight" size={16} class="icon--move" />
       </a>
     </div>
