@@ -6,12 +6,13 @@ import { directions } from '../data/site';
 <section class="section directions" id="directions">
   <div class="container">
     <div class="section-head" data-reveal>
-      <span class="eyebrow">Що ми робимо</span>
-      <h2>Створюємо можливості для розвитку громади</h2>
+      <span class="eyebrow">{directions.head.eyebrow}</span>
+      <h2>{directions.head.title}</h2>
+      {directions.head.lead && <p>{directions.head.lead}</p>}
     </div>
 
     <ul class="directions__grid">
-      {directions.map((d, i) => (
+      {directions.items.map((d, i) => (
         <li class="direction" data-accent={d.accent} data-reveal style={`--d:${i % 3}`}>
           <div class="card-head">
             <span class="badge"><Icon name={d.icon} /></span>

@@ -1,5 +1,5 @@
 ---
-import { stats, statsNote } from '../data/site';
+import { stats } from '../data/site';
 
 const fmt = new Intl.NumberFormat('uk-UA');
 ---
@@ -7,17 +7,14 @@ const fmt = new Intl.NumberFormat('uk-UA');
 <section class="section stats" id="impact">
   <div class="container stats__inner">
     <div class="stats__text" data-reveal>
-      <span class="eyebrow">Наш вплив у цифрах</span>
-      <h2>Кожна цифра — це люди поруч</h2>
-      <p>
-        За цими числами — діти й підлітки, які втілюють власні ініціативи, дорослі, що опановують нові навички,
-        учасники спільних заходів та ті, хто допомагає втілювати наші ідеї в життя.
-      </p>
-      <p class="stats__note">* {statsNote}</p>
+      <span class="eyebrow">{stats.head.eyebrow}</span>
+      <h2>{stats.head.title}</h2>
+      {stats.head.lead && <p>{stats.head.lead}</p>}
+      <p class="stats__note">* {stats.note}</p>
     </div>
 
     <ul class="bubbles">
-      {stats.map((s, i) => (
+      {stats.items.map((s, i) => (
         <li class={`bubble bubble--${i + 1}`} data-accent={s.accent} data-reveal style={`--d:${i}`}>
           <span class="bubble__body">
             <strong class="bubble__num">

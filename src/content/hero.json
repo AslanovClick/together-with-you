@@ -1,0 +1,36 @@
+{
+  "titleLine1": "Творимо добро, зміни та можливості",
+  "titleLine2": "спільно з вами!",
+  "lead": "Об’єднуємо людей навколо навчання, взаємодії, реалізації ідей та розвитку громади.",
+  "ctaJoin": "Як долучитися",
+  "note": {
+    "number": "831",
+    "text": "учасник уже з нами"
+  },
+  "photoAlt": "Фото з заходів фонду «Спільно з тобою»",
+  "photos": {
+    "main": [
+      "/src/assets/media/hero-14.jpg",
+      "/src/assets/media/hero-15.jpg",
+      "/src/assets/media/hero-07.jpg",
+      "/src/assets/media/hero-12.jpg",
+      "/src/assets/media/hero-03.jpg",
+      "/src/assets/media/hero-16.jpg"
+    ],
+    "small": [
+      "/src/assets/media/hero-01.jpg",
+      "/src/assets/media/hero-08.jpg",
+      "/src/assets/media/hero-10.jpg",
+      "/src/assets/media/hero-13.jpg",
+      "/src/assets/media/hero-11.jpg",
+      "/src/assets/media/hero-02.jpg"
+    ],
+    "tiny": [
+      "/src/assets/media/hero-04.jpg",
+      "/src/assets/media/hero-05.jpg",
+      "/src/assets/media/hero-06.jpg",
+      "/src/assets/media/hero-09.jpg",
+      "/src/assets/media/hero-17.jpg"
+    ]
+  }
+}

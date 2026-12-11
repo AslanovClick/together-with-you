@@ -2,7 +2,7 @@
 // The site build parses every file with these, so a broken edit fails the build with a clear message.
 // No .transform()/.default(): tests/admin-config.test.ts walks these schemas to match the admin fields.
 import { z } from 'astro/zod';
-import { socialIcons } from './options.ts';
+import { accents, cardIcons, socialIcons } from './options.ts';
 
 /** An image uploaded through the admin: always lands in src/assets/media. */
 export const imagePath = z.string().regex(/^\/src\/assets\/media\/[^/]+\.(jpe?g|png|webp|avif)$/i);
@@ -54,6 +54,66 @@ const footer = z.object({
   privacy: z.object({ label: text.max(40), url: httpsUrl.optional(), pdf: pdfPath.optional() }),
 });
 
-export const schemas = { general, footer };
+const hero = z.object({
+  titleLine1: text,
+  titleLine2: text,
+  lead: text,
+  ctaJoin: text.max(20),
+  note: z.object({ number: text.max(10), text: text.max(30) }),
+  photoAlt: text,
+  photos: z.object({
+    main: z.array(imagePath).min(1),
+    small: z.array(imagePath).min(1),
+    tiny: z.array(imagePath).min(1),
+  }),
+});
+
+const about = z.object({
+  eyebrow: text,
+  title: text,
+  lead: text,
+  thesis: text,
+  cta: text.max(30),
+  moreTitle: text.max(30),
+  more: z.array(text),
+  team: z.object({
+    photo: imagePath,
+    alt: text,
+    people: z.array(z.object({ name: text.max(10), role: text.max(30) })),
+  }),
+  missionLabel: text,
+  mission: text,
+});
+
+const card = (titleMax: number) =>
+  z.object({ title: text.max(titleMax), text, icon: z.enum(cardIcons), accent: z.enum(accents) });
+
+const audiences = z.object({
+  head: sectionHead,
+  items: z.array(card(60)).length(fixedCounts['audiences.items']),
+});
+
+const directions = z.object({
+  head: sectionHead,
+  items: z.array(card(40)).min(1),
+});
+
+const stats = z.object({
+  head: sectionHead,
+  items: z
+    .array(
+      z.object({
+        value: z.number().int().min(0),
+        suffix: z.string().max(10).optional(),
+        label: text.max(60),
+        note: z.boolean().optional(),
+        accent: z.enum(accents),
+      }),
+    )
+    .length(fixedCounts['stats.items']),
+  note: text,
+});
+
+export const schemas = { general, footer, hero, about, audiences, directions, stats };
 
 export type Content = { [K in keyof typeof schemas]: z.infer<(typeof schemas)[K]> };

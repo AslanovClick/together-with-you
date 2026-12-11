@@ -6,13 +6,13 @@ import { audiences } from '../data/site';
 <section class="section audiences" id="audiences">
   <div class="container">
     <div class="section-head" data-reveal>
-      <span class="eyebrow">Для кого ми</span>
-      <h2>Тут є місце для кожного</h2>
-      <p>До наших проєктів може долучитися кожен охочий — незалежно від віку, досвіду чи життєвої ситуації.</p>
+      <span class="eyebrow">{audiences.head.eyebrow}</span>
+      <h2>{audiences.head.title}</h2>
+      {audiences.head.lead && <p>{audiences.head.lead}</p>}
     </div>
 
     <ul class="audiences__grid">
-      {audiences.map((a, i) => (
+      {audiences.items.map((a, i) => (
         <li class="card audience" data-accent={a.accent} data-reveal style={`--d:${i}`}>
           <div class="card-head">
             <span class="badge"><Icon name={a.icon} /></span>

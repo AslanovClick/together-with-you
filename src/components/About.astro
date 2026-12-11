@@ -2,21 +2,24 @@
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import { about, instagramUrl } from '../data/site';
+import { rich, splitMission } from '../lib/text.ts';
+
+const mission = splitMission(about.mission);
 ---
 
 <section class="section about" id="about">
   <div class="container">
     <div class="about__grid">
       <div class="about__text" data-reveal>
-        <span class="eyebrow">Про нас</span>
+        <span class="eyebrow">{about.eyebrow}</span>
         <h2>{about.title}</h2>
         <p class="about__lead">{about.lead}</p>
         <blockquote class="about__thesis">
-          <p>Не просто «підтримуємо громаду», а <strong>розвиваємо її разом</strong>.</p>
+          <p set:html={rich(about.thesis)} />
         </blockquote>
         {instagramUrl && (
           <a class="btn" href={instagramUrl} target="_blank" rel="noopener">
-            Дізнатися про фонд
+            {about.cta}
             <Icon name="arrowUpRight" size={18} class="icon--move" />
           </a>
         )}
@@ -54,10 +57,10 @@ import { about, instagramUrl } from '../data/site';
 
     <figure class="mission" data-reveal data-follow>
       <span class="mission__glow" aria-hidden="true"></span>
-      <figcaption class="eyebrow">Наша місія</figcaption>
+      <figcaption class="eyebrow">{about.missionLabel}</figcaption>
       <blockquote>
         <!-- The flag stays glued to the last word so it never wraps alone -->
-        {about.mission[0]} <mark>{about.mission[1]}</mark>{about.mission[2]}{' '}<span class="mission__end">{about.mission[3]}<svg class="mission__flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" rx="0" fill="#0057B7" /><rect y="10" width="30" height="10" fill="#FFD500" /></svg></span>
+        {mission.before}{mission.mark && <>{' '}<mark>{mission.mark}</mark></>}{mission.after}{' '}<span class="mission__end">{mission.last}<svg class="mission__flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" rx="0" fill="#0057B7" /><rect y="10" width="30" height="10" fill="#FFD500" /></svg></span>
       </blockquote>
     </figure>
   </div>
@@ -107,7 +110,7 @@ import { about, instagramUrl } from '../data/site';
     line-height: 1.45;
     color: var(--text);
   }
-  .about__thesis strong {
+  .about__thesis :global(strong) {
     font-weight: 800;
     color: var(--navy);
   }

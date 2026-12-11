@@ -6,13 +6,16 @@ import { img } from './media';
 import type { Accent } from './options';
 import { schemas } from './schema';
 import { findInstagramUrl, phoneHref } from '../lib/links';
-import generalJson from '../content/general.json';
-import footerJson from '../content/footer.json';
+import generalData from '../content/general.json';
+import footerData from '../content/footer.json';
+import heroData from '../content/hero.json';
+import aboutData from '../content/about.json';
+import audiencesData from '../content/audiences.json';
+import directionsData from '../content/directions.json';
+import statsData from '../content/stats.json';
 
 const asset = (file: string) => img(`/src/assets/media/${file}`);
-const team = asset('team.jpg');
 const two = (n: number) => String(n).padStart(2, '0');
-const heroPhotos = Array.from({ length: 17 }, (_, i) => asset(`hero-${two(i + 1)}.jpg`));
 const lifePhotos = Array.from({ length: 34 }, (_, i) => asset(`life-${two(i + 1)}.jpg`));
 const cover = (slug: string) => asset(`project-${slug}.jpg`);
 const logo = (slug: string) => asset(`partner-${slug}.png`);
@@ -20,7 +23,7 @@ const docThumb = (slug: string) => asset(`doc-${slug}.jpg`);
 
 export type { Accent } from './options';
 
-const general = schemas.general.parse(generalJson);
+const general = schemas.general.parse(generalData);
 
 export const seoTitle = general.seoTitle;
 export const org = { ...general.org, phoneHref: phoneHref(general.org.phone) };
@@ -34,131 +37,25 @@ export const nav = [
   { label: general.nav.news, href: '#news' },
   { label: general.nav.contacts, href: '#contacts' },
 ];
-export const footer = schemas.footer.parse(footerJson);
+export const footer = schemas.footer.parse(footerData);
 
-const heroAlt = 'Фото з заходів фонду «Спільно з тобою»';
-const heroSet = (nums: number[]) => nums.map((n) => ({ src: heroPhotos[n - 1], alt: heroAlt }));
-
+const heroJson = schemas.hero.parse(heroData);
+const heroSet = (paths: string[]) => paths.map((p) => ({ src: img(p), alt: heroJson.photoAlt }));
 export const hero = {
-  title: ['Творимо добро, зміни та можливості', 'спільно з вами!'],
-  lead: 'Об’єднуємо людей навколо навчання, взаємодії, реалізації ідей та розвитку громади.',
+  ...heroJson,
   photos: {
-    main: heroSet([14, 15, 7, 12, 3, 16]),
-    small: heroSet([1, 8, 10, 13, 11, 2]),
-    tiny: heroSet([4, 5, 6, 9, 17]),
+    main: heroSet(heroJson.photos.main),
+    small: heroSet(heroJson.photos.small),
+    tiny: heroSet(heroJson.photos.tiny),
   },
 };
 
-export const about = {
-  title: 'Ми – частина громади',
-  lead: 'Ми разом із людьми створюємо можливості для розвитку, спілкування й самореалізації, бо віримо: справжні зміни народжуються там, де кожен і кожна можуть долучитися до того, що відбувається навколо.',
-  moreTitle: 'Більше про те, хто ми',
-  more: [
-    'Історія БФ «Спільно з тобою» розпочалася ще у 2022 році, після початку повномасштабного вторгнення. Тоді ми, співзасновниці організації, переїхали з Харкова до селища Лиманівка Лозівської громади, де почали волонтерити та допомагати людям, які, як і ми, були змушені залишити свої домівки.',
-    'Ми організували роботу штабу з видачі гуманітарної допомоги внутрішньо переміщеним особам, адже добре розуміли, наскільки важливою в той момент була така підтримка. Згодом ми почали більше бачити й розуміти потреби громади. У нас з’являлися нові ідеї, хотілося пробувати себе в новому, знаходити інші способи бути корисними та створювати щось разом із людьми навколо.',
-    'Саме цей досвід і бажання робити більше поступово привели нас до створення благодійного фонду. 8 квітня 2024 року ми офіційно заснували БФ «Спільно з тобою». Відтоді ми реалізували вже безліч ініціатив для людей різного віку, спробували себе у різних напрямах і самі дуже зросли – як команда, як фахівці та просто як люди...',
-    'Разом із нами зростає і наша спільнота, до неї долучаються все більше нових друзів. Ми продовжуємо розвиватися, підтримувати одне одного та спільно із жителями громади творити добро, можливості й зміни для розвитку країни.',
-  ],
-  team: {
-    photo: team,
-    alt: 'Команда фонду: Юлія, Софія та Дарина',
-    people: [
-      { name: 'Юлія', role: 'керівниця фонду' },
-      { name: 'Софія', role: 'комунікаційниця' },
-      { name: 'Дарина', role: 'проєктна менеджерка' },
-    ],
-  },
-  // [before, highlighted phrase, middle, last word] — the last word carries the flag
-  mission: [
-    'Активізуємо',
-    'спільноту небайдужих людей',
-    ', які підтримують одне одного та спільно втілюють позитивні зміни у своїй громаді й',
-    'країні.',
-  ],
-};
+const aboutJson = schemas.about.parse(aboutData);
+export const about = { ...aboutJson, team: { ...aboutJson.team, photo: img(aboutJson.team.photo) } };
 
-export const audiences: { title: string; text: string; icon: IconName; accent: Accent }[] = [
-  {
-    title: 'Діти та підлітки',
-    text: 'Творчість, спілкування, неформальне навчання та простір для самовираження.',
-    icon: 'balloon',
-    accent: 'yellow',
-  },
-  {
-    title: 'Молодь',
-    text: 'Активності, нові знайомства, розвиток, волонтерство та можливість реалізовувати власні ідеї.',
-    icon: 'rocketLaunch',
-    accent: 'coral',
-  },
-  {
-    title: 'Дорослі та батьки',
-    text: 'Навчання, корисні зустрічі, спільне дозвілля та підтримка у вихованні дітей.',
-    icon: 'usersThree',
-    accent: 'violet',
-  },
-  {
-    title: 'Люди старшого віку',
-    text: 'Цифрові навички, творчість, спілкування та активне дозвілля поруч із домом.',
-    icon: 'sunHorizon',
-    accent: 'blue',
-  },
-  {
-    title: 'Активні мешканці, партнери та благодійники',
-    text: 'Можливість втілювати власні ідеї, підтримувати ініціативи та разом змінювати селище.',
-    icon: 'handshake',
-    accent: 'yellow',
-  },
-];
-
-export const directions: { title: string; text: string; icon: IconName; accent: Accent }[] = [
-  {
-    title: 'Інтеграційне дозвілля',
-    text: 'Культурні заходи, творчі активності, екологічні ініціативи та події, що допомагають людям знайомитися й бути разом.',
-    icon: 'confetti',
-    accent: 'coral',
-  },
-  {
-    title: 'Неформальна освіта',
-    text: 'Інтерактивне навчання та розвиток навичок для людей різного віку.',
-    icon: 'lightbulb',
-    accent: 'yellow',
-  },
-  {
-    title: 'Розвиток інфраструктури',
-    text: 'Благоустрій та розвиток громадського простору, підтримка локальних ініціатив.',
-    icon: 'park',
-    accent: 'blue',
-  },
-  {
-    title: 'Локальна спадщина',
-    text: 'Збереження історії селища та громади, локальної нематеріальної спадщини та відчуття приналежності до місця.',
-    icon: 'scroll',
-    accent: 'violet',
-  },
-  {
-    title: 'Гуманітарна допомога',
-    text: 'Підтримка людей відповідно до актуальних потреб громади.',
-    icon: 'handHeart',
-    accent: 'coral',
-  },
-  {
-    title: 'Відповідальне батьківство',
-    text: 'Ініціативи, що допомагають формувати культуру відповідального та свідомого батьківства.',
-    icon: 'babyCarriage',
-    accent: 'yellow',
-  },
-];
-
-// Keep the numeric value separate from the suffix for the count-up animation.
-export const stats: { value: number; suffix?: string; label: string; note?: boolean; accent: Accent }[] = [
-  { value: 20, label: 'реалізованих проєктів', accent: 'blue' },
-  { value: 830, suffix: '+', label: 'унікальних учасників', note: true, accent: 'coral' },
-  { value: 430, suffix: '+', label: 'проведених заходів', note: true, accent: 'violet' },
-  { value: 14, label: 'партнерів', accent: 'blue' },
-  { value: 4, label: 'роки роботи у громадському секторі', accent: 'yellow' },
-  { value: 7, label: 'залучених учасників та членів організації', accent: 'coral' },
-];
-export const statsNote = 'без видач гуманітарної допомоги';
+export const audiences = schemas.audiences.parse(audiencesData);
+export const directions = schemas.directions.parse(directionsData);
+export const stats = schemas.stats.parse(statsData);
 
 export type ProjectLink = { label: string; url: string };
 export type Project = {

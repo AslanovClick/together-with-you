@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import { hero, org } from '../data/site';
+import { cta, hero, org } from '../data/site';
 
 const slots = [
   { key: 'main', photos: hero.photos.main, width: 640, eager: true },
@@ -18,16 +18,16 @@ const slots = [
         {org.location}
       </p>
       <h1 data-reveal style="--d:1">
-        {hero.title[0]} <span class="hl">{hero.title[1]}</span>
+        {hero.titleLine1} <span class="hl">{hero.titleLine2}</span>
       </h1>
       <p class="hero__lead" data-reveal style="--d:2">{hero.lead}</p>
       <div class="hero__actions" data-reveal style="--d:3">
         <a class="btn" href="#support">
           <Icon name="heart" size={18} />
-          Підтримати фонд
+          {cta.support}
         </a>
         <a class="btn btn--ghost" href="#join">
-          Як долучитися
+          {hero.ctaJoin}
           <Icon name="arrowRight" size={18} class="icon--move" />
         </a>
       </div>
@@ -60,7 +60,7 @@ const slots = [
 
         <div class="hero__note">
           <span class="badge" data-accent="yellow"><Icon name="usersThree" size={22} /></span>
-          <span><strong>831</strong> учасник уже з нами</span>
+          <span><strong>{hero.note.number}</strong> {hero.note.text}</span>
         </div>
       </div>
     </div>
