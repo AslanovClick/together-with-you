@@ -6,8 +6,9 @@
 npm install
 npm run dev               # http://localhost:4321, админка — http://localhost:4321/admin/index.html
 npm run build             # сборка в dist/
-npm test                  # тесты; тест-снимок страницы читает dist/, поэтому сначала build
-npm run snapshot:update   # переснять снимок страницы, если текст на сайте поменялся намеренно
+npm test                  # схемы контента, конфиг админки, хелперы — проверка перед выкладкой
+npm run test:snapshot     # текст собранной страницы против снимка (после build); для рефакторинга кода
+npm run snapshot:update   # переснять снимок, если текст на сайте поменялся намеренно
 ```
 
 ## Где что лежит

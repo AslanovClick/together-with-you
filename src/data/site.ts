@@ -3,7 +3,7 @@
 // and adds the few values that are computed rather than typed.
 import { img } from './media';
 import { schemas } from './schema';
-import { findInstagramUrl, phoneHref, roleHref } from '../lib/links';
+import { findInstagramUrl, phoneHref, projectLinkLabel, roleHref } from '../lib/links';
 import generalData from '../content/general.json';
 import footerData from '../content/footer.json';
 import heroData from '../content/hero.json';
@@ -57,7 +57,6 @@ export const audiences = schemas.audiences.parse(audiencesData);
 export const directions = schemas.directions.parse(directionsData);
 export const stats = schemas.stats.parse(statsData);
 
-const linkLabels = { instagram: 'Instagram', facebook: 'Facebook' } as const;
 const projectsJson = schemas.projects.parse(projectsData);
 // Shown in file order: the editor keeps the newest on top.
 export const projects = {
@@ -65,7 +64,7 @@ export const projects = {
   items: projectsJson.items.map((p) => ({
     ...p,
     image: img(p.image),
-    links: (p.links ?? []).map((l) => ({ label: l.label ?? (l.kind === 'other' ? '' : linkLabels[l.kind]), url: l.url })),
+    links: (p.links ?? []).map((l) => ({ label: projectLinkLabel(l), url: l.url })),
   })),
 };
 
@@ -83,7 +82,10 @@ const growthJson = schemas.growth.parse(growthData);
 // **…** in list items marks the key facts shown in bold; an item with a pdf gets a viewer button.
 export const growth = {
   ...growthJson,
-  capacity: growthJson.capacity.map((c) => ({ ...c, items: c.items ?? [] })),
+  capacity: growthJson.capacity.map((c) => ({
+    ...c,
+    items: (c.items ?? []).map((it) => ({ ...it, pdfTitle: it.pdfTitle ?? 'Документ' })),
+  })),
   documents: growthJson.documents.map((d) => ({ ...d, thumb: img(d.thumb) })),
   reports: growthJson.reports.map((r) => ({ ...r, thumb: img(r.thumb) })),
 };

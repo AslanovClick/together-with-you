@@ -114,11 +114,9 @@ const stats = z.object({
   note: text,
 });
 
-const projectLink = z
-  .object({ kind: z.enum(projectLinkKinds), label: text.max(30).optional(), url: httpsUrl })
-  .superRefine((link, ctx) => {
-    if (link.kind === 'other' && !link.label) ctx.addIssue({ code: 'custom', path: ['label'], message: 'Вкажіть підпис для посилання' });
-  });
+// Rules that tie two fields together (a label for «Інше», a title for a PDF, a url for a «link» role)
+// can't be enforced in the admin, so the page falls back instead (src/lib/links.ts, src/data/site.ts).
+const projectLink = z.object({ kind: z.enum(projectLinkKinds), label: text.max(30).optional(), url: httpsUrl });
 
 const projects = z.object({
   head: sectionHead,
@@ -138,11 +136,7 @@ const gallery = z.object({
   photos: z.array(z.object({ image: imagePath, caption: text.max(120).optional() })).min(1),
 });
 
-const capacityItem = z
-  .object({ text, pdf: pdfPath.optional(), pdfTitle: text.max(50).optional() })
-  .superRefine((item, ctx) => {
-    if (item.pdf && !item.pdfTitle) ctx.addIssue({ code: 'custom', path: ['pdfTitle'], message: 'Вкажіть назву документа' });
-  });
+const capacityItem = z.object({ text, pdf: pdfPath.optional(), pdfTitle: text.max(50).optional() });
 
 const growth = z.object({
   head: sectionHead,
@@ -222,20 +216,16 @@ const news = z.object({
   media: z.array(z.object({ source: text.max(50), title: text.max(200), url: httpsUrl })),
 });
 
-const role = z
-  .object({
-    title: text.max(30),
-    text,
-    cta: text.max(30),
-    icon: z.enum(cardIcons),
-    accent: z.enum(accents),
-    action: z.enum(roleActions),
-    emailSubject: text.optional(),
-    url: httpsUrl.optional(),
-  })
-  .superRefine((r, ctx) => {
-    if (r.action === 'link' && !r.url) ctx.addIssue({ code: 'custom', path: ['url'], message: 'Вкажіть посилання для кнопки' });
-  });
+const role = z.object({
+  title: text.max(30),
+  text,
+  cta: text.max(30),
+  icon: z.enum(cardIcons),
+  accent: z.enum(accents),
+  action: z.enum(roleActions),
+  emailSubject: text.optional(),
+  url: httpsUrl.optional(),
+});
 
 const join = z.object({
   head: sectionHead,

@@ -1,3 +1,5 @@
+// Not part of `npm test`: the fund changes this text in the admin. Run `npm run test:snapshot`
+// when refactoring code to prove the page text didn't change; `npm run snapshot:update` re-baselines it.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';

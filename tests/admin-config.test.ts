@@ -19,7 +19,7 @@ type CmsField = {
 };
 type CmsFile = { name: string; label: string; file: string; fields: CmsField[] };
 // Zod 4 internals used here: def.type, shape, element, unwrap(), options, maxLength
-type Zod = { def: { type: string }; shape?: Record<string, Zod>; element?: Zod; unwrap?: () => Zod; maxLength?: number | null };
+type Zod = { def: { type: string }; shape?: Record<string, Zod>; element?: Zod; unwrap?: () => Zod; maxLength?: number | null; format?: string };
 
 const cfg = parse(readFileSync('public/admin/config.yml', 'utf8'));
 const files: CmsFile[] = cfg.collections.find((c: { name: string }) => c.name === 'sections').files;
@@ -83,6 +83,8 @@ function diffField(f: CmsField, schema: Zod, path: string, inList = false): stri
         const n = s.maxLength;
         const ok = f.pattern?.[0] === `^[\\s\\S]{0,${n}}$` && f.pattern?.[1] === `Не більше ${n} символів`;
         if (!ok) errors.push(`${path}: pattern for max ${n} missing`);
+      } else if (s.format === 'email') {
+        if (!f.pattern) errors.push(`${path}: email pattern missing`);
       } else if (f.pattern) errors.push(`${path}: unexpected pattern`);
       break;
     default:
@@ -172,5 +174,26 @@ test('fields use only known options', () => {
     for (const [key, value] of Object.entries(field)) {
       assert.ok(known.has(key) && value !== null, `${path}: unexpected "${key}"`);
     }
+  }
+});
+
+// Whatever the admin lets the editor save must also pass the build
+test('image fields accept only formats the build can use', () => {
+  for (const { field, path } of allFields(files)) {
+    if (field.widget === 'image') assert.equal(field.accept, 'image/jpeg,image/png,image/webp,image/avif', path);
+  }
+});
+
+test('email field checks the address format like the schema', () => {
+  const email = fieldAt(files, 'general.org.email');
+  assert.ok(email.pattern, 'no pattern on email');
+  const re = new RegExp(email.pattern[0]);
+  for (const ok of ['spilnoztobou@gmail.com', 'a.b-c@fund.org.ua']) {
+    assert.ok(re.test(ok), ok);
+    assert.ok(schemas.general.shape.org.shape.email.safeParse(ok).success, ok);
+  }
+  for (const bad of ['info@fund', 'a b@c.ua', 'a@b.ua ']) {
+    assert.equal(re.test(bad), false, bad);
+    assert.equal(schemas.general.shape.org.shape.email.safeParse(bad).success, false, bad);
   }
 });

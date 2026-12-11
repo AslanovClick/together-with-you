@@ -31,3 +31,16 @@ test('splitMission without highlight', () => {
 test('splitMission with everything highlighted', () => {
   assert.deepEqual(splitMission('**Усе виділено**'), { before: '', mark: 'Усе виділено', after: '', last: '' });
 });
+
+test('splitMission keeps text after a second bold phrase', () => {
+  assert.deepEqual(splitMission('Ми **будуємо** громаду і **разом** ростемо далі'), {
+    before: 'Ми',
+    mark: 'будуємо',
+    after: ' громаду і разом ростемо',
+    last: 'далі',
+  });
+});
+
+test('rich decodes entities the editor may save instead of escaping them twice', () => {
+  assert.equal(rich('A&amp;B&nbsp;C &lt;b&gt;'), 'A&amp;B\u00a0C &lt;b&gt;');
+});

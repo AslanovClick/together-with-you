@@ -44,7 +44,10 @@ collections:
               - { name: description, label: Короткий опис фонду (у футері та для пошуку), widget: text }
               - { name: edrpou, label: Код ЄДРПОУ, widget: string }
               - { name: phone, label: Телефон, hint: 'Як показувати на сайті, наприклад +380 63 730 23 05', widget: string }
-              - { name: email, label: Електронна пошта, widget: string }
+              - name: email
+                label: Електронна пошта
+                widget: string
+                pattern: ['^[^\s@]+@[^\s@]+\.[^\s@]+$', 'Перевірте адресу пошти, наприклад name@gmail.com']
               - { name: address, label: Повна адреса (у контактах), widget: string }
               - { name: addressShort, label: Коротка адреса (у футері), widget: string }
               - { name: location, label: Місце (над головним заголовком), widget: string }
@@ -134,6 +137,7 @@ collections:
                   label: Фото
                   hint: Горизонтальне фото, від 1200 px завширшки.
                   widget: image
+                  accept: image/jpeg,image/png,image/webp,image/avif
                   choose_url: false
               - { name: small, label: Середнє коло, label_singular: фото, widget: list, min: 1, field: *heroPhoto }
               - { name: tiny, label: Мале коло, label_singular: фото, widget: list, min: 1, field: *heroPhoto }
@@ -174,6 +178,7 @@ collections:
                 label: Фото
                 hint: Горизонтальне фото, від 1200 px завширшки.
                 widget: image
+                accept: image/jpeg,image/png,image/webp,image/avif
                 choose_url: false
               - { name: alt, label: Опис фото для незрячих, widget: string }
               - name: people
@@ -338,7 +343,7 @@ collections:
                       - { label: Інше (вкажіть напис), value: other }
                   - name: label
                     label: Напис на кнопці
-                    hint: Обов’язково для «Інше». Для Instagram і Facebook — лише якщо потрібен інший напис.
+                    hint: Для «Інше» без напису на кнопці буде «Посилання». Для Instagram і Facebook заповнюйте, лише якщо потрібен інший напис.
                     widget: string
                     required: false
                     pattern: ['^[\s\S]{0,30}$', 'Не більше 30 символів']
@@ -350,6 +355,7 @@ collections:
                 label: Фото
                 hint: Горизонтальне фото, від 1200 px завширшки.
                 widget: image
+                accept: image/jpeg,image/png,image/webp,image/avif
                 choose_url: false
 
       - name: gallery
@@ -369,6 +375,7 @@ collections:
                 label: Фото
                 hint: Від 1200 px по довшій стороні.
                 widget: image
+                accept: image/jpeg,image/png,image/webp,image/avif
                 choose_url: false
               - name: caption
                 label: Підпис під фото
@@ -461,7 +468,7 @@ collections:
                     media_libraries: { all: { max_file_size: 20971520 } }
                   - name: pdfTitle
                     label: Назва документа (у вікні перегляду)
-                    hint: Обов’язково, якщо додано PDF.
+                    hint: Якщо залишити порожнім, у вікні перегляду буде «Документ».
                     widget: string
                     required: false
                     pattern: ['^[\s\S]{0,50}$', 'Не більше 50 символів']
@@ -494,6 +501,7 @@ collections:
                 label: Обкладинка
                 hint: Зображення першої сторінки документа, вертикальне.
                 widget: image
+                accept: image/jpeg,image/png,image/webp,image/avif
                 choose_url: false
               - name: pdf
                 label: Документ PDF
@@ -547,6 +555,7 @@ collections:
                 label: Логотип
                 hint: PNG із прозорим фоном.
                 widget: image
+                accept: image/jpeg,image/png,image/webp,image/avif
                 choose_url: false
               - name: scale
                 label: Розмір логотипа, %
@@ -632,6 +641,7 @@ collections:
                 label: Фото
                 hint: Горизонтальне фото, від 1200 px завширшки. Можна без фото.
                 widget: image
+                accept: image/jpeg,image/png,image/webp,image/avif
                 required: false
                 choose_url: false
               - { name: url, label: Посилання на допис, widget: string, pattern: ['^https://\S+$', 'Посилання має починатися з https://'] }

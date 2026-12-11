@@ -13,6 +13,13 @@ export function findInstagramUrl(socials: { icon: string; url?: string }[]): str
   return socials.find((s) => s.icon === 'instagram' && s.url)?.url;
 }
 
+const projectLinkDefaults: Record<string, string> = { instagram: 'Instagram', facebook: 'Facebook', other: 'Посилання' };
+
+/** Button text of a project link: the editor's label, else a default by kind. */
+export function projectLinkLabel(link: { kind: string; label?: string }): string {
+  return link.label ?? projectLinkDefaults[link.kind] ?? projectLinkDefaults.other;
+}
+
 /** Where a «Долучайтеся» card button leads; undefined hides the button. */
 export function roleHref(
   role: { action: RoleAction; emailSubject?: string; url?: string },

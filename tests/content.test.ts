@@ -60,18 +60,18 @@ test('option icons exist in icons.ts', () => {
 
 const loadProjects = () => structuredClone(load('projects.json'));
 
-test('project links: other needs a label', () => {
+// The admin can't enforce rules that tie two fields together, so the page falls back instead of
+// failing the build (a failed build leaves the site silently stale).
+test('a project link "other" without a label still builds', () => {
   const data = loadProjects();
   data.items[0].links = [{ kind: 'other', url: 'https://x' }];
-  assert.equal(schemas.projects.safeParse(data).success, false);
-  data.items[0].links = [{ kind: 'other', label: 'Сайт', url: 'https://x' }];
   schemas.projects.parse(data);
 });
 
-test('capacity item with pdf needs a title', () => {
+test('a capacity item with a pdf but no title still builds', () => {
   const data = structuredClone(load('growth.json'));
   data.capacity[0].items = [{ text: 'a', pdf: '/docs/a.pdf' }];
-  assert.equal(schemas.growth.safeParse(data).success, false);
+  schemas.growth.parse(data);
 });
 
 test('optional fields of projects, gallery and reports can be omitted', () => {
@@ -86,11 +86,9 @@ test('optional fields of projects, gallery and reports can be omitted', () => {
   schemas.growth.parse(growth);
 });
 
-test('role with link action needs a url', () => {
+test('a role with "link" action but no url still builds (its button hides)', () => {
   const data = structuredClone(load('join.json'));
   data.roles[0] = { ...data.roles[0], action: 'link' };
-  assert.equal(schemas.join.safeParse(data).success, false);
-  data.roles[0].url = 'https://x';
   schemas.join.parse(data);
 });
 

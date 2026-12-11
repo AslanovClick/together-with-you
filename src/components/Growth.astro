@@ -32,7 +32,7 @@ const SHOWN = 5;
           </div>
           {g.chips ? (
             <ul class="chips">
-              {g.items.map((it) => <li>{it}</li>)}
+              {g.items.map((it) => <li set:html={rich(it)} />)}
             </ul>
           ) : (
             <>
