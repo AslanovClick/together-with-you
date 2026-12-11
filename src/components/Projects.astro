@@ -4,8 +4,8 @@ import Icon from './Icon.astro';
 import { projects } from '../data/site';
 
 const PAGE = 3;
-// The fund lists projects oldest first; the page shows the newest first.
-const list = [...projects].reverse();
+// Shown in the order the editor keeps in the admin (newest on top).
+const list = projects.items;
 const years = [...new Set(list.map((p) => p.year))];
 ---
 
@@ -13,8 +13,9 @@ const years = [...new Set(list.map((p) => p.year))];
   <div class="container">
     <div class="projects__head">
       <div class="section-head" data-reveal>
-        <span class="eyebrow">Реалізовані проєкти</span>
-        <h2>Що ми вже створили разом</h2>
+        <span class="eyebrow">{projects.head.eyebrow}</span>
+        <h2>{projects.head.title}</h2>
+        {projects.head.lead && <p>{projects.head.lead}</p>}
       </div>
       <div class="pills" role="toolbar" aria-label="Фільтр за роками" data-reveal>
         <button class="pill is-active" type="button" data-filter="all" aria-pressed="true">

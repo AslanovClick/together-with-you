@@ -4,13 +4,15 @@ import Icon from './Icon.astro';
 import Lightbox from './Lightbox.astro';
 import { gallery } from '../data/site';
 
+const { head, photos } = gallery;
+
 // Up to 4 cards show on each side of the centre; with 10+ the loop wraps around out of sight.
 const MIN = 10;
-const slides = Array.from({ length: Math.max(MIN, gallery.length) }, (_, i) => gallery[i % gallery.length]);
+const slides = Array.from({ length: Math.max(MIN, photos.length) }, (_, i) => photos[i % photos.length]);
 
 // Large versions for the lightbox, one per unique photo
 const full = await Promise.all(
-  gallery.map((g) => getImage({ src: g.src, width: Math.min(1800, g.src.width), format: 'webp' })),
+  photos.map((g) => getImage({ src: g.src, width: Math.min(1800, g.src.width), format: 'webp' })),
 );
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
@@ -18,9 +20,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
 <section class="section gallery" id="life">
   <div class="container gallery__head">
     <div class="section-head" data-reveal>
-      <span class="eyebrow">Живе життя спільноти</span>
-      <h2>Так виглядають наші будні</h2>
-      <p>Заходи, навчання, творчість, толоки та свята — моменти, заради яких ми все це робимо.</p>
+      <span class="eyebrow">{head.eyebrow}</span>
+      <h2>{head.title}</h2>
+      {head.lead && <p>{head.lead}</p>}
     </div>
   </div>
 
@@ -35,7 +37,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   >
     <div class="carousel__stage" data-carousel-stage>
       {slides.map((s, i) => (
-        <figure class="slide" data-slide data-photo={i % gallery.length} data-caption={s.caption}>
+        <figure class="slide" data-slide data-photo={i % photos.length} data-caption={s.caption}>
           <Image
             src={s.src}
             alt={s.alt}
@@ -44,7 +46,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
             loading={i < 4 || i > slides.length - 4 ? 'eager' : 'lazy'}
             draggable="false"
           />
-          <button class="slide__zoom" type="button" tabindex="-1" data-carousel-open aria-label={`Відкрити фото ${(i % gallery.length) + 1}`}>
+          <button class="slide__zoom" type="button" tabindex="-1" data-carousel-open aria-label={`Відкрити фото ${(i % photos.length) + 1}`}>
             <Icon name="cornersOut" size={20} />
           </button>
         </figure>
@@ -59,7 +61,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           <Icon name="arrowRight" size={20} class="flip" />
         </button>
         <span class="carousel__count" aria-live="polite">
-          <b data-carousel-index>01</b><span class="carousel__sep">/</span>{pad(gallery.length)}
+          <b data-carousel-index>01</b><span class="carousel__sep">/</span>{pad(photos.length)}
         </span>
         <button class="carousel__btn" type="button" data-carousel-next aria-label="Наступне фото">
           <Icon name="arrowRight" size={20} />
@@ -71,7 +73,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <Lightbox
     id="gallery-viewer"
     label="Перегляд фото"
-    items={gallery.map((g, i) => ({ src: full[i].src, alt: g.alt, caption: g.caption }))}
+    items={photos.map((g, i) => ({ src: full[i].src, alt: g.alt, caption: g.caption }))}
   />
 </section>
 

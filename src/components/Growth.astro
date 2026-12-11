@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import PdfViewer from './PdfViewer.astro';
-import { annualReports, capacity, documents, growth, teamGrowth } from '../data/site';
+import { growth } from '../data/site';
 import { rich } from '../lib/text.ts';
 
 // Long lists show their first items; the rest unfold
@@ -13,18 +13,18 @@ const SHOWN = 5;
   <div class="container">
     <div class="section-head growth__head" data-reveal>
       <div>
-        <span class="eyebrow">Розвиток і прозорість</span>
-        <h2>{growth.title}</h2>
+        <span class="eyebrow">{growth.head.eyebrow}</span>
+        <h2>{growth.head.title}</h2>
       </div>
-      <p>{growth.lead}</p>
+      {growth.head.lead && <p>{growth.head.lead}</p>}
     </div>
 
     <!-- Team: what the team has learned and where it grows -->
     <div class="block-head block-head--first" data-reveal>
-      <h3>Команда</h3>
+      <h3>{growth.teamTitle}</h3>
     </div>
     <ul class="cards cards--3" data-equal-cards>
-      {teamGrowth.map((g, i) => (
+      {growth.team.map((g, i) => (
         <li class="gcard" data-accent={g.accent} data-reveal style={`--d:${i}`}>
           <div class="card-head">
             <span class="badge"><Icon name={g.icon} /></span>
@@ -59,11 +59,11 @@ const SHOWN = 5;
 
     <!-- Organisational capacity -->
     <div class="block-head" data-reveal>
-      <h3>Організаційна спроможність</h3>
+      <h3>{growth.capacityTitle}</h3>
     </div>
     <!-- Short cards stacked on the left, the long "internal processes" card spans them on the right -->
     <ul class="cards cards--cap">
-      {capacity.map((c, i) => (
+      {growth.capacity.map((c, i) => (
         <li class="gcard" data-accent={c.accent} data-reveal style={`--d:${i}`}>
           <div class="card-head">
             <span class="badge"><Icon name={c.icon} /></span>
@@ -71,8 +71,8 @@ const SHOWN = 5;
           </div>
           <ul class="points">
             {c.items.map((it) =>
-              typeof it === 'string' ? (
-                <li set:html={rich(it)} />
+              !it.pdf ? (
+                <li set:html={rich(it.text)} />
               ) : (
                 <li>
                   <span set:html={rich(it.text)} />
@@ -107,12 +107,12 @@ const SHOWN = 5;
 
     <div class="docs" id="documents">
       <div class="block-head" data-reveal>
-        <h3>Документи та звіти</h3>
-        <p>Перевірки, сертифікати та річні звіти — у відкритому доступі.</p>
+        <h3>{growth.docsTitle}</h3>
+        <p>{growth.docsLead}</p>
       </div>
       <div class="docs__layout">
         <ul class="docs__grid">
-          {documents.map((d, i) => (
+          {growth.documents.map((d, i) => (
             <li class="doc" data-reveal style={`--d:${i}`}>
               <div class="doc__preview">
                 <span class="chip chip--float">{d.kind}</span>
@@ -140,11 +140,11 @@ const SHOWN = 5;
         <div class="reports" data-reveal style="--d:3">
           <div class="card-head">
             <span class="badge"><Icon name="presentation" /></span>
-            <h4>Річні звіти</h4>
+            <h4>{growth.reportsTitle}</h4>
           </div>
-          <p>Підсумки кожного року: що зробили разом і як використали кошти.</p>
+          <p>{growth.reportsLead}</p>
           <ul class="reports__years">
-            {annualReports.map((r) => (
+            {growth.reports.map((r) => (
               <li>
                 <button
                   class="year"

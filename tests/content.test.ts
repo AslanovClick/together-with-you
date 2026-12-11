@@ -57,3 +57,31 @@ test('option icons exist in icons.ts', () => {
   const missing = [...cardIcons, ...socialIcons].filter((name) => !new RegExp(`^\\s*${name},`, 'm').test(source));
   assert.deepEqual(missing, []);
 });
+
+const loadProjects = () => structuredClone(load('projects.json'));
+
+test('project links: other needs a label', () => {
+  const data = loadProjects();
+  data.items[0].links = [{ kind: 'other', url: 'https://x' }];
+  assert.equal(schemas.projects.safeParse(data).success, false);
+  data.items[0].links = [{ kind: 'other', label: 'Сайт', url: 'https://x' }];
+  schemas.projects.parse(data);
+});
+
+test('capacity item with pdf needs a title', () => {
+  const data = structuredClone(load('growth.json'));
+  data.capacity[0].items = [{ text: 'a', pdf: '/docs/a.pdf' }];
+  assert.equal(schemas.growth.safeParse(data).success, false);
+});
+
+test('optional fields of projects, gallery and reports can be omitted', () => {
+  const projects = loadProjects();
+  projects.items[0].links = [];
+  schemas.projects.parse(projects);
+  const gallery = structuredClone(load('gallery.json'));
+  gallery.photos = [{ image: gallery.photos[0].image }];
+  schemas.gallery.parse(gallery);
+  const growth = structuredClone(load('growth.json'));
+  delete growth.reports[0].folderUrl;
+  schemas.growth.parse(growth);
+});
