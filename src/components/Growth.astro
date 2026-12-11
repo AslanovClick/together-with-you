@@ -3,11 +3,10 @@ import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import PdfViewer from './PdfViewer.astro';
 import { annualReports, capacity, documents, growth, teamGrowth } from '../data/site';
+import { rich } from '../lib/text.ts';
 
 // Long lists show their first items; the rest unfold
 const SHOWN = 5;
-// "**phrase**" in the data → bold accent; odd parts of the split are the marked ones
-const rich = (text: string) => text.split('**').map((part, i) => (i % 2 ? `<strong>${part}</strong>` : part)).join('');
 ---
 
 <section class="section growth" id="growth">
