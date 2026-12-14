@@ -33,7 +33,17 @@ jobs:
           cache: npm
 
       - run: npm ci
-      - run: npm test
+
+      - name: Run tests
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee test.log || {
+            # Put the failures on the run page as an annotation, not only in the raw log
+            msg=$(grep -E -A15 '^\s*(not ok|✖)' test.log | head -80 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+            echo "::error title=npm test failed::${msg}"
+            exit 1
+          }
+
       - run: npm run build
 
       - name: Commit the build to the deploy branch
