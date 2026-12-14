@@ -1,0 +1,69 @@
+# Publishes the site after every change on main; the admin (Sveltia CMS) saves there too.
+# The hosting's FTP only lets in listed IP addresses, so GitHub cannot upload the files itself.
+# Instead the build goes to the `deploy` branch and the hosting pulls it (public/deploy-hook.php).
+# Setup and troubleshooting: docs/deploy.md, "Автопубликация".
+name: Publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# A newer save makes an older run pointless
+concurrency:
+  group: publish
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+env:
+  HOOK_URL: https://spilnoztobou.com/deploy-hook.php
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+      - name: Commit the build to the deploy branch
+        id: build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir out && cd out
+          git init -q
+          git config core.autocrlf false
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          # Stack on the previous build, so a push uploads only the files that changed
+          if git fetch -q --depth=1 origin deploy; then
+            git symbolic-ref HEAD refs/heads/deploy
+            git update-ref refs/heads/deploy FETCH_HEAD
+            git read-tree FETCH_HEAD
+          fi
+          cp -a ../dist/. .
+          git add -A
+          if ! git diff --cached --quiet; then
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Build of ${GITHUB_SHA}"
+          fi
+          git push -q origin HEAD:refs/heads/deploy
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Ask the hosting to pull the build
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+          SHA: ${{ steps.build.outputs.sha }}
+        run: |
+          curl --fail-with-body -sS --retry 3 --retry-delay 10 --retry-all-errors --max-time 300 \
+            -H "X-Deploy-Token: ${DEPLOY_TOKEN}" --data "sha=${SHA}" "$HOOK_URL"
