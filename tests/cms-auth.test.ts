@@ -15,8 +15,8 @@ const TOKEN = 'github_pat_TEST"</script><b>';
 let base = '';
 let root = '';
 let url = '';
+let origin = '';
 let stopServer: (() => void) | undefined;
-let config = '';
 
 const attempts = () => join(root, '.deploy', 'cms-attempts.json');
 const resetAttempts = () => rmSync(attempts(), { force: true });
@@ -39,11 +39,17 @@ before(async () => {
   copyFileSync('public/cms-auth.php', join(root, 'cms-auth.php'));
   const hash = spawnSync(php[0], [...php.slice(1), '-r', 'echo password_hash($argv[1], PASSWORD_DEFAULT);', PASSWORD], { encoding: 'utf8' }).stdout;
   assert.match(hash, /^\$2y\$/);
-  config = `<?php return ['cms_password_hash' => ${JSON.stringify(hash).replace(/\$/g, '\\$')}, 'cms_token' => ${JSON.stringify(TOKEN)}];\n`;
+  const config = `<?php return ['cms_password_hash' => ${JSON.stringify(hash).replace(/\$/g, '\\$')}, 'cms_token' => ${JSON.stringify(TOKEN)}];\n`;
   writeFileSync(join(root, '.deploy', 'config.php'), config);
+  // A second copy whose config has no sign-in keys. Its own folder, so no cache can serve it
+  // the other config (rewriting one config.php between requests failed on GitHub's runners).
+  mkdirSync(join(root, 'unconfigured', '.deploy'), { recursive: true });
+  copyFileSync('public/cms-auth.php', join(root, 'unconfigured', 'cms-auth.php'));
+  writeFileSync(join(root, 'unconfigured', '.deploy', 'config.php'), `<?php return ['token' => 'deploy only'];\n`);
   const server = await startServer(root, '/cms-auth.php');
   stopServer = server.stop;
-  url = `${server.origin}/cms-auth.php?provider=github&site_id=example&scope=repo`;
+  origin = server.origin;
+  url = `${origin}/cms-auth.php?provider=github&site_id=example&scope=repo`;
 });
 
 after(() => {
@@ -103,12 +109,7 @@ test('a successful sign-in clears the failures', { skip }, async () => {
 });
 
 test('says so when the server is not configured', { skip }, async () => {
-  writeFileSync(join(root, '.deploy', 'config.php'), `<?php return ['token' => 'deploy only'];\n`);
-  try {
-    const { status, body } = await signIn(PASSWORD);
-    assert.equal(status, 500);
-    assert.match(body, /не налаштовано/);
-  } finally {
-    writeFileSync(join(root, '.deploy', 'config.php'), config);
-  }
+  const res = await fetch(`${origin}/unconfigured/cms-auth.php`, { method: 'POST', body: new URLSearchParams({ password: PASSWORD }) });
+  assert.equal(res.status, 500);
+  assert.match(await res.text(), /не налаштовано/);
 });
