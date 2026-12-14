@@ -83,7 +83,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   /* Reverse coverflow: the centre card faces the viewer, the ones beside it swing their outer
      edges forward. Positions are set per frame by the script, so dragging follows the finger. */
   .carousel { --w: min(66vw, 420px); outline: none; }
-  .carousel:focus-visible .carousel__stage { outline: 3px solid var(--blue); outline-offset: 4px; border-radius: var(--radius); }
+  .carousel:focus-visible .carousel__stage { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: var(--radius); }
 
   .carousel__stage {
     position: relative;
@@ -194,7 +194,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     cursor: var(--cursor-link);
     transition: background-color 0.2s, color 0.2s, transform 0.3s var(--ease);
   }
-  .carousel__btn:hover { background: var(--navy); color: #fff; transform: translateY(-2px); }
+  .carousel__btn:is(:hover, :focus-visible) { background: var(--navy); color: #fff; transform: translateY(-2px); }
   .carousel :global(.flip) { transform: scaleX(-1); }
 
   @media (min-width: 900px) {

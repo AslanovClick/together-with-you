@@ -77,6 +77,7 @@ const contacts = [
 
 <style>
   .join {
+    --focus: var(--yellow);
     background: var(--navy);
     color: rgb(255 255 255 / 0.75);
     overflow: hidden;
@@ -112,7 +113,7 @@ const contacts = [
     backdrop-filter: blur(6px);
     transition: background-color 0.3s, transform 0.35s var(--ease);
   }
-  .role:hover { background: rgb(255 255 255 / 0.1); transform: translateY(-4px); }
+  .role:is(:hover, :has(:focus-visible)) { background: rgb(255 255 255 / 0.1); transform: translateY(-4px); }
   /* On navy the tiles go glassy and the icon takes the accent colour */
   .join .badge { background: rgb(255 255 255 / 0.08); color: var(--accent); }
   /* CTA pinned to the bottom so all cards line up */
@@ -138,7 +139,7 @@ const contacts = [
     color: #fff;
     transition: background-color 0.2s, transform 0.3s var(--ease);
   }
-  .socials a:hover { background: var(--blue-strong); transform: translateY(-3px); }
+  .socials a:is(:hover, :focus-visible) { background: var(--blue-strong); transform: translateY(-3px); }
 
   .contacts__list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
   .contacts__list a {
@@ -151,7 +152,7 @@ const contacts = [
     text-decoration: none;
     transition: background-color 0.25s;
   }
-  .contacts__list a:hover { background: rgb(255 255 255 / 0.12); }
+  .contacts__list a:is(:hover, :focus-visible) { background: rgb(255 255 255 / 0.12); }
   .contacts__list a > span:nth-child(2) { display: grid; flex: 1; min-width: 0; }
   .contacts__list small { font-size: 0.8125rem; color: rgb(255 255 255 / 0.6); }
   /* The e-mail stays on one line: its font shrinks with the card instead of breaking the address */

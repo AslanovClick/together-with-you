@@ -166,9 +166,9 @@ const copyAll = filled.map((r) => `${r.label}: ${r.value}`).join('\n');
   .pay__submit :global(.icon) { flex: none; }
 
   .pay__submit--privat { background: linear-gradient(135deg, #4ea524 0%, #6cbf3c 100%); }
-  .pay__submit--privat:hover { box-shadow: 0 10px 24px -10px rgb(78 165 36 / 0.55), 0 2px 6px -2px rgb(78 165 36 / 0.25); }
+  .pay__submit--privat:is(:hover, :focus-visible) { box-shadow: 0 10px 24px -10px rgb(78 165 36 / 0.55), 0 2px 6px -2px rgb(78 165 36 / 0.25); }
   .pay__submit--mono { background: linear-gradient(135deg, #181818 0%, #3a3a3c 100%); }
-  .pay__submit--mono:hover { box-shadow: 0 10px 24px -10px rgb(24 24 24 / 0.55), 0 2px 6px -2px rgb(24 24 24 / 0.25); }
+  .pay__submit--mono:is(:hover, :focus-visible) { box-shadow: 0 10px 24px -10px rgb(24 24 24 / 0.55), 0 2px 6px -2px rgb(24 24 24 / 0.25); }
 
   /* Both logos sit in the same 32px slot so they line up between the buttons */
   .pay__choose { display: grid; gap: 10px; }
@@ -222,7 +222,7 @@ const copyAll = filled.map((r) => `${r.label}: ${r.value}`).join('\n');
     cursor: var(--cursor-link);
     transition: background-color 0.2s;
   }
-  .copy:hover { background: rgb(255 255 255 / 0.2); }
+  .copy:is(:hover, :focus-visible) { background: rgb(255 255 255 / 0.2); }
   .copy :global(.icon) { grid-area: 1 / 1; }
   :global([data-copy]) :global(.copy__done) { display: none; }
   :global([data-copy].is-done) :global(.copy__idle) { display: none; }

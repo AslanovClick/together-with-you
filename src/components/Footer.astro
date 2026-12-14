@@ -64,13 +64,14 @@ const logo = logoSvg.replace(/<svg[^>]*?>/, (tag) =>
 
 <style>
   .footer {
+    --focus: var(--yellow);
     padding-block: clamp(56px, 7vw, 88px) 32px;
     background: var(--navy-deep);
     color: rgb(255 255 255 / 0.7);
     font-size: 0.9688rem;
   }
   .footer a { text-decoration: none; transition: color 0.2s; }
-  .footer a:hover { color: #fff; }
+  .footer a:is(:hover, :focus-visible) { color: #fff; }
   .footer__top { display: grid; gap: 40px; }
   .footer__brand { display: grid; gap: 20px; justify-items: start; max-width: 380px; }
   .footer__brand :global(.footer__logo) { width: 150px; height: auto; }
@@ -88,7 +89,7 @@ const logo = logoSvg.replace(/<svg[^>]*?>/, (tag) =>
     display: grid; place-items: center; width: 44px; height: 44px;
     border-radius: 50%; background: rgb(255 255 255 / 0.08); color: #fff;
   }
-  .footer__socials a:hover { background: var(--blue-strong); }
+  .footer__socials a:is(:hover, :focus-visible) { background: var(--blue-strong); }
   .footer__bottom {
     display: flex;
     flex-wrap: wrap;

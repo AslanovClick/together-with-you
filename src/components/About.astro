@@ -181,7 +181,7 @@ const mission = splitMission(about.mission);
     color: var(--blue-strong);
     transition: transform 0.4s var(--ease), background-color 0.2s, color 0.2s;
   }
-  .story summary:hover .story__toggle { background: var(--blue-strong); color: #fff; }
+  .story summary:is(:hover, :focus-visible) .story__toggle { background: var(--blue-strong); color: #fff; }
   .story[open] .story__toggle { transform: rotate(45deg); }
   .story__body {
     display: grid;

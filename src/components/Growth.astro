@@ -237,7 +237,9 @@ const SHOWN = 5;
     font-size: 0.9375rem;
     color: var(--blue-strong);
     cursor: var(--cursor-link);
+    transition: color 0.2s;
   }
+  .more summary:is(:hover, :focus-visible) { color: var(--navy); text-decoration: underline; text-underline-offset: 4px; }
   .more summary::-webkit-details-marker { display: none; }
   .more summary :global(.icon) { transition: transform 0.3s var(--ease); }
   .more[open] summary :global(.icon) { transform: rotate(180deg); }
@@ -323,7 +325,7 @@ const SHOWN = 5;
     color: var(--accent-ink);
     transition: background-color 0.2s, color 0.2s;
   }
-  .points__doc:hover { background: var(--accent); color: #fff; }
+  .points__doc:is(:hover, :focus-visible) { background: var(--accent); color: #fff; }
   .points li > span { display: block; }
 
   .chip {
@@ -357,7 +359,7 @@ const SHOWN = 5;
     box-shadow: inset 0 0 0 1px var(--line);
     transition: box-shadow 0.3s var(--ease), transform 0.4s var(--ease);
   }
-  .doc:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px transparent, var(--shadow-lg); }
+  .doc:is(:hover, :has(:focus-visible)) { transform: translateY(-4px); box-shadow: inset 0 0 0 1px transparent, var(--shadow-lg); }
   .doc__hit {
     position: absolute;
     inset: 0;
@@ -366,7 +368,7 @@ const SHOWN = 5;
     background: none;
     cursor: zoom-in;
   }
-  .doc__hit:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
+  .doc__hit:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
 
   /* The document sits on a tinted desk like a sheet of paper */
   .doc__preview {
@@ -391,7 +393,7 @@ const SHOWN = 5;
     transition: transform 0.6s var(--ease);
   }
   .doc:nth-child(2) .doc__paper { transform: rotate(2.5deg); }
-  .doc:hover .doc__paper { transform: rotate(0) translateY(-10px); }
+  .doc:is(:hover, :has(:focus-visible)) .doc__paper { transform: rotate(0) translateY(-10px); }
   .doc__paper img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
   .chip--float { position: absolute; z-index: 1; top: 16px; left: 16px; background: var(--surface); }
 

@@ -48,6 +48,8 @@
   --card-pad: 24px;
   --header-h: 68px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Keyboard focus ring; dark sections switch it to yellow */
+  --focus: var(--blue-strong);
 }
 
 @media (min-width: 640px) {
@@ -101,7 +103,7 @@ h3 { font-size: 1.125rem; font-weight: 500; line-height: 1.3; }
 p { margin: 0; text-wrap: pretty; }
 
 :focus-visible {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -179,20 +181,20 @@ p { margin: 0; text-wrap: pretty; }
   cursor: var(--cursor-link);
   transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background-color 0.2s;
 }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10px rgb(66 99 245 / 0.45), 0 2px 6px -2px rgb(66 99 245 / 0.2); }
+.btn:is(:hover, :focus-visible) { transform: translateY(-2px); box-shadow: 0 10px 24px -10px rgb(66 99 245 / 0.45), 0 2px 6px -2px rgb(66 99 245 / 0.2); }
 .btn:active { transform: translateY(0); }
 .btn .icon { transition: transform 0.25s var(--ease); }
-.btn:hover .icon--move { transform: translateX(3px); }
-.btn:hover .icon--move.icon--arrowUpRight { transform: translate(2px, -2px); }
+.btn:is(:hover, :focus-visible) .icon--move { transform: translateX(3px); }
+.btn:is(:hover, :focus-visible) .icon--move.icon--arrowUpRight { transform: translate(2px, -2px); }
 
 .btn--ghost {
   --btn-bg: transparent;
   --btn-fg: var(--navy);
   box-shadow: inset 0 0 0 2px var(--line);
 }
-.btn--ghost:hover { box-shadow: inset 0 0 0 2px var(--navy); }
+.btn--ghost:is(:hover, :focus-visible) { box-shadow: inset 0 0 0 2px var(--navy); }
 .btn--light { --btn-bg: #fff; --btn-fg: var(--navy); }
-.btn--light:hover { box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.25); }
+.btn--light:is(:hover, :focus-visible) { box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.25); }
 .btn--sm { min-height: 44px; padding: 10px 20px; font-size: 0.9375rem; }
 
 .link-arrow {
@@ -204,8 +206,8 @@ p { margin: 0; text-wrap: pretty; }
   text-decoration: none;
 }
 .link-arrow .icon { transition: transform 0.25s var(--ease); }
-.link-arrow:hover .icon--arrowRight { transform: translateX(4px); }
-.link-arrow:hover .icon--arrowUpRight { transform: translate(2px, -2px); }
+.link-arrow:is(:hover, :focus-visible) .icon--arrowRight { transform: translateX(4px); }
+.link-arrow:is(:hover, :focus-visible) .icon--arrowUpRight { transform: translate(2px, -2px); }
 
 /* Cards */
 .card {
@@ -288,7 +290,7 @@ p { margin: 0; text-wrap: pretty; }
   scroll-snap-align: start;
   transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
 }
-.pill:hover { box-shadow: inset 0 0 0 1.5px var(--navy); }
+.pill:is(:hover, :focus-visible) { box-shadow: inset 0 0 0 1.5px var(--navy); }
 .pill i { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
 .pill.is-active { background: var(--navy); color: #fff; box-shadow: none; }
 /* Under a heading on phones the pill row sits close to the cards it filters */

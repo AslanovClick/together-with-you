@@ -113,7 +113,7 @@ const years = [...new Set(list.map((p) => p.year))];
     animation: card-in 0.6s var(--ease) both;
   }
   .project[hidden] { display: none; }
-  .project:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .project:is(:hover, :has(:focus-visible)) { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
   @keyframes card-in { from { opacity: 0; transform: translateY(16px); } }
 
   .project__media {
@@ -129,7 +129,7 @@ const years = [...new Set(list.map((p) => p.year))];
     object-fit: cover;
     transition: transform 0.8s var(--ease);
   }
-  .project:hover .project__media img { transform: scale(1.04); }
+  .project:is(:hover, :has(:focus-visible)) .project__media img { transform: scale(1.04); }
   .project__year,
   .pd__year {
     padding: 5px 12px;
@@ -162,7 +162,7 @@ const years = [...new Set(list.map((p) => p.year))];
   }
   .project h3 button::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius); }
   .project h3 button:focus-visible { outline: none; }
-  .project:has(h3 button:focus-visible) { outline: 3px solid var(--blue); outline-offset: 3px; }
+  .project:has(h3 button:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
   .project__body > p {
     display: -webkit-box;
     -webkit-box-orient: vertical;
@@ -182,7 +182,7 @@ const years = [...new Set(list.map((p) => p.year))];
     color: var(--blue-strong);
   }
   .project__more :global(.icon) { transition: transform 0.25s var(--ease); }
-  .project:hover .project__more :global(.icon) { transform: translateX(4px); }
+  .project:is(:hover, :has(:focus-visible)) .project__more :global(.icon) { transform: translateX(4px); }
 
   .projects__more { display: flex; justify-content: center; margin-top: clamp(32px, 4vw, 48px); }
   .projects__more[hidden], .projects__more:has(button[hidden]) { display: none; }
@@ -233,7 +233,7 @@ const years = [...new Set(list.map((p) => p.year))];
     cursor: var(--cursor-link);
     transition: background-color 0.2s, color 0.2s;
   }
-  .pd__close:hover { background: var(--navy); color: #fff; }
+  .pd__close:is(:hover, :focus-visible) { background: var(--navy); color: #fff; }
   .pd__content :global(.pd__media) { aspect-ratio: 16 / 9; background: var(--tint); }
   .pd__content :global(.pd__media img) { width: 100%; height: 100%; object-fit: cover; }
   .pd__content :global(.pd__body) {
