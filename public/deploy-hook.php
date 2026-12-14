@@ -76,9 +76,11 @@ if (is_file($deployed) && trim((string) file_get_contents($deployed)) === $sha) 
     reply(200, ['ok' => true, 'sha' => $sha, 'note' => 'already live']);
 }
 
-// Leftovers of a run that died midway
-foreach (array_diff(scandir($work), ['.', '..', '.htaccess', 'config.php', 'deployed.txt', 'lock']) as $name) {
-    remove_tree("$work/$name");
+// Leftovers of a run that died midway. Only our own temp names: other server files live here too.
+foreach (scandir($work) as $name) {
+    if (preg_match('/^\d{8}-\d{6}-[0-9a-f]{7}/', $name)) {
+        remove_tree("$work/$name");
+    }
 }
 
 $stamp = date('Ymd-His') . '-' . substr($sha, 0, 7);

@@ -1,7 +1,7 @@
 // Keeps the admin (public/admin/config.yml) in step with the content schemas (src/data/schema.ts).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { fixedCounts, httpsUrl, imagePath, pdfPath, schemas } from '../src/data/schema.ts';
 import { accents, cardIcons, projectLinkKinds, roleActions, socialIcons } from '../src/data/options.ts';
@@ -110,6 +110,12 @@ test('backend and media folders', () => {
   assert.equal(cfg.backend.branch, 'main');
   assert.equal(cfg.media_folder, 'src/assets/media');
   assert.equal(cfg.public_folder, '/src/assets/media');
+});
+
+test('sign-in goes to the password page on the site', () => {
+  assert.equal(cfg.backend.base_url, 'https://spilnoztobou.com');
+  assert.equal(cfg.backend.auth_endpoint, 'cms-auth.php');
+  assert.ok(existsSync(`public/${cfg.backend.auth_endpoint}`));
 });
 
 test('sections cover every content file in page order', () => {

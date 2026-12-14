@@ -6,6 +6,9 @@ backend:
   name: github
   repo: AslanovClick/together-with-you
   branch: main
+  # "Sign in with GitHub" opens our password page instead of GitHub (public/cms-auth.php)
+  base_url: https://spilnoztobou.com
+  auth_endpoint: cms-auth.php
 media_folder: src/assets/media
 public_folder: /src/assets/media
 media_libraries:

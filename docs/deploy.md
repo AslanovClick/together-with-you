@@ -5,51 +5,41 @@
 ## Что как устроено
 
 - Сайт статический: `npm run build` собирает `dist/`, его содержимое лежит в корне сайта на хостинге.
-- Фонд правит контент в `/admin` (Sveltia CMS). Каждое сохранение — коммит в ветку `main` на GitHub от имени редактора.
-- Вход в админку идёт через GitHub. Для OAuth нужен маленький сервер, это Cloudflare Worker `sveltia-cms-auth` (бесплатный тариф).
+- Фонд правит контент в `/admin` (Sveltia CMS). Каждое сохранение — коммит в ветку `main` на GitHub от имени владельца токена (раздел 2).
+- Фонд входит по паролю, без своего аккаунта GitHub: кнопка «Войти через GitHub» открывает нашу страницу `/cms-auth.php` вместо GitHub. Разработчик может входить своим токеном («Войти с помощью токена доступа»).
 - После коммита GitHub Actions собирает сайт, а хостинг сам забирает готовую сборку (раздел 6): FTP и SSH на Cityhost открыты только для IP из белого списка.
 
-## 1. Аккаунты фонда
+## 1. Аккаунты и доступы
 
-Всё регистрируется на почту фонда, агентство получает доступ.
+- Репозиторий `AslanovClick/together-with-you` остаётся у агентства и должен быть публичным: хостинг скачивает сборку без токена (раздел 6).
+- Cityhost: доступы FTP лежат в `.env` в корне проекта (`FTP`, `LOGIN`, `PASSWORD`). Там же секреты сервера: `DEPLOY_TOKEN`, `CMS_PASSWORD`, `CMS_GITHUB_TOKEN`. Файл в `.gitignore`, в репозиторий и в чаты его не класть.
+- Фонд получает только адрес `https://spilnoztobou.com/admin` и пароль.
 
-1. GitHub: аккаунт или организация фонда. Перенести репозиторий `AslanovClick/together-with-you` к фонду: Settings → Danger Zone → Transfer. Агентству — доступ Admin.
-2. Редактору фонда — свой GitHub-аккаунт с доступом Write к репозиторию. Ветку `main` не защищать от его пушей: админка коммитит прямо в неё.
-3. Cloudflare: аккаунт фонда для Worker.
-4. Cityhost: тариф Apartment уже куплен. Доступы FTP лежат в `.env` в корне проекта (`FTP`, `LOGIN`, `PASSWORD`). Файл в `.gitignore`, в репозиторий и в чаты его не класть.
+## 2. Вход в админку по паролю
 
-## 2. Cloudflare Worker для входа
+`public/cms-auth.php` — окно входа. Sveltia открывает его по кнопке «Войти через GitHub», потому что в `public/admin/config.yml` указаны `base_url: https://spilnoztobou.com` и `auth_endpoint: cms-auth.php`. После верного пароля страница передаёт админке GitHub-токен тем же сообщением, что и обычный OAuth-сервер.
 
-1. Открыть https://github.com/sveltia/sveltia-cms-auth и нажать «Deploy to Cloudflare Workers», войти в Cloudflare фонда.
-2. Запомнить адрес Worker: `https://sveltia-cms-auth.<поддомен>.workers.dev`.
+- Токен для фонда (`CMS_GITHUB_TOKEN`): fine-grained token на аккаунте `AslanovClick`, Only select repositories → `together-with-you`, Repository permissions → Contents: Read and write, максимальный срок. После входа токен лежит в браузере редактора, поэтому прав у него не больше, чем нужно админке.
+- Пароль (`CMS_PASSWORD`) хранится на сервере только хэшем.
+- Пять неверных паролей за 15 минут с одного IP блокируют вход с него до конца этих 15 минут. Снять блокировку досрочно: удалить `/.deploy/cms-attempts.json` по FTP.
+- Сменить пароль или истёкший токен: поправить `.env` и заново загрузить `config.php` (раздел 3). Фонду остаётся войти с новым паролем.
+- Все правки фонда — коммиты от имени владельца токена. Видно время правки, но не человека.
 
-## 3. GitHub OAuth App
+## 3. Файл настроек сервера
 
-В аккаунте фонда: Settings → Developer settings → OAuth Apps → New OAuth App.
+Секреты хука публикации и окна входа лежат в одном файле `/.deploy/config.php` на хостинге. В git его нет, публикация его не трогает. Собрать из `.env` и загрузить:
 
-- Homepage URL: адрес сайта.
-- Authorization callback URL: `<адрес Worker>/callback`.
-
-Создать Client secret. В Cloudflare: Worker → Settings → Variables:
-
-- `GITHUB_CLIENT_ID` — из OAuth App;
-- `GITHUB_CLIENT_SECRET` — из OAuth App, тип Encrypt;
-- `ALLOWED_DOMAINS` — домен сайта, `spilnoztobou.com, *.spilnoztobou.com`.
+```bash
+set -a; . ./.env; set +a
+HASH=$(php -r 'echo password_hash(getenv("CMS_PASSWORD"), PASSWORD_DEFAULT);')
+printf "<?php return [\n  'token' => '%s',\n  'archive' => 'https://codeload.github.com/AslanovClick/together-with-you/zip/%%s',\n  'cms_password_hash' => '%s',\n  'cms_token' => '%s',\n];\n" \
+  "$DEPLOY_TOKEN" "$HASH" "$CMS_GITHUB_TOKEN" > config.php
+curl -sS --ssl-reqd -u "$LOGIN:$PASSWORD" -T config.php "ftp://$FTP/.deploy/config.php"; rm config.php
+```
 
 ## 4. Конфиг админки
 
-В `public/admin/config.yml`:
-
-```yaml
-backend:
-  name: github
-  repo: <владелец>/together-with-you   # после переноса репозитория
-  branch: main
-  base_url: https://sveltia-cms-auth.<поддомен>.workers.dev
-site_url: https://<домен>
-```
-
-В `astro.config.mjs` поправить `site` на настоящий домен. Закоммитить в `main`.
+`public/admin/config.yml`: `repo` — репозиторий, `branch: main`, `base_url` и `auth_endpoint` — окно входа (раздел 2). Тест `tests/admin-config.test.ts` проверяет эти значения.
 
 ## 5. Cityhost: выкладка вручную
 
@@ -82,13 +72,9 @@ GitHub не может выкладывать по FTP: адреса GitHub Acti
 
 ### Настройка (один раз)
 
-- На хостинге файл `/.deploy/config.php` (загружается по FTP, в git его нет):
-  ```php
-  <?php return ['token' => '<DEPLOY_TOKEN>', 'archive' => 'https://codeload.github.com/<владелец>/together-with-you/zip/%s'];
-  ```
-  Токен лежит в `.env` как `DEPLOY_TOKEN`. Новый токен: `openssl rand -hex 32`, затем обновить и `config.php`, и секрет на GitHub.
+- На хостинге ключи `token` (`DEPLOY_TOKEN` из `.env`) и `archive` в `/.deploy/config.php` (раздел 3). Новый токен: `openssl rand -hex 32`, затем обновить и `config.php`, и секрет на GitHub.
 - На GitHub: Settings → Secrets and variables → Actions → New repository secret, имя `DEPLOY_TOKEN`, то же значение.
-- После переноса репозитория к фонду поправить `archive` в `config.php`. При смене домена — `HOOK_URL` в workflow.
+- При переносе репозитория поправить `archive` в `config.php`. При смене домена — `HOOK_URL` в workflow.
 
 ### Если что-то пошло не так
 
@@ -99,11 +85,11 @@ GitHub не может выкладывать по FTP: адреса GitHub Acti
 
 ## 7. Домен
 
-Домен `spilnoztobou.com` подключён к Cityhost, сертификат Let's Encrypt выпущен в панели (Хостинг → Керування → SSL), `http` перенаправляется на `https`. При смене домена: SSL в панели, `site` в `astro.config.mjs`, `site_url` в `config.yml`, `ALLOWED_DOMAINS` в Worker, Homepage URL в OAuth App, `HOOK_URL` в workflow.
+Домен `spilnoztobou.com` подключён к Cityhost, сертификат Let's Encrypt выпущен в панели (Хостинг → Керування → SSL), `http` перенаправляется на `https`. При смене домена: SSL в панели, `site` в `astro.config.mjs`, `base_url` в `public/admin/config.yml`, `HOOK_URL` в workflow.
 
 ## 8. Проверка на проде
 
-- Вход в `/admin` с аккаунта редактора (Write, не Admin). Сохранение правки появляется на сайте за 1–2 минуты.
+- Вход в `/admin` по паролю фонда. Сохранение правки появляется на сайте за 1–2 минуты.
 - `curl -I https://<домен>/admin/` отдаёт `X-Robots-Tag: noindex`. Если заголовка нет (страницу отдал nginx мимо `.htaccess`), остаётся `<meta name="robots" content="noindex">` в самой странице. Этого достаточно, но стоит отметить в списке доступов.
 - `curl -I` на любой файл из `/_astro/` отдаёт `immutable` или долгий `max-age`.
 - `curl -I https://<домен>/` не отдаёт кэш на дни (`Cache-Control: no-cache` или короткий `max-age`).
