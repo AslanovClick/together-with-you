@@ -5,6 +5,21 @@
   },
   "items": [
     {
+      "title": "qwe",
+      "year": 2020,
+      "body": [
+        "qweqweqweqwe"
+      ],
+      "links": [
+        {
+          "kind": "other",
+          "label": "123",
+          "url": "https://qwe"
+        }
+      ],
+      "image": "/src/assets/media/Whimsical Blonde Cartoon Portrait.webp"
+    },
+    {
       "title": "БУРчик у с-щі Лиманівка",
       "year": 2026,
       "body": [
