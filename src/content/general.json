@@ -6,18 +6,38 @@
     "description": "Благодійний фонд із Лиманівки, який разом із громадою створює можливості для розвитку, спілкування, навчання та позитивних змін.",
     "edrpou": "45576917",
     "phone": "+380 63 730 23 05",
-    "email": "spilnoztobou@gmail.com",
+    "email": "admin@spilnoztobou.com",
     "address": "Харківська область, с-ще Лиманівка, вул. Слобожанська, 53",
     "addressShort": "с-ще Лиманівка, вул. Слобожанська, 53",
     "location": "Лиманівка, Лозівська громада",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=%D0%9B%D0%B8%D0%BC%D0%B0%D0%BD%D1%96%D0%B2%D0%BA%D0%B0%2C+%D0%B2%D1%83%D0%BB.+%D0%A1%D0%BB%D0%BE%D0%B1%D0%BE%D0%B6%D0%B0%D0%BD%D1%81%D1%8C%D0%BA%D0%B0+53"
   },
   "socials": [
-    { "name": "Instagram", "icon": "instagram", "url": "https://www.instagram.com/spilnoztobou" },
-    { "name": "Facebook", "icon": "facebook", "url": "https://www.facebook.com/share/19PvrqQU83/" },
-    { "name": "Telegram", "icon": "telegram", "url": "https://t.me/spilnoztobou" },
-    { "name": "Viber", "icon": "viber", "url": "https://invite.viber.com/?g2=AQAqccxxLBey91NiPBRXm9MtrcUfuGLXYzrHh347LIGaNMFIpMUy3qVNTA012TRM" },
-    { "name": "YouTube", "icon": "youtube", "url": "https://youtube.com/@spilnoztobou" }
+    {
+      "name": "Instagram",
+      "icon": "instagram",
+      "url": "https://www.instagram.com/spilnoztobou"
+    },
+    {
+      "name": "Facebook",
+      "icon": "facebook",
+      "url": "https://www.facebook.com/share/19PvrqQU83/"
+    },
+    {
+      "name": "Telegram",
+      "icon": "telegram",
+      "url": "https://t.me/spilnoztobou"
+    },
+    {
+      "name": "Viber",
+      "icon": "viber",
+      "url": "https://invite.viber.com/?g2=AQAqccxxLBey91NiPBRXm9MtrcUfuGLXYzrHh347LIGaNMFIpMUy3qVNTA012TRM"
+    },
+    {
+      "name": "YouTube",
+      "icon": "youtube",
+      "url": "https://youtube.com/@spilnoztobou"
+    }
   ],
   "nav": {
     "about": "Про нас",
