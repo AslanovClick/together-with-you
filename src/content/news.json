@@ -8,12 +8,19 @@
   "allLink": "Усі новини та можливості",
   "posts": [
     {
-      "tag": "Розвиток",
-      "title": "Фонд успішно пройшов комплексну перевірку Philanthropy in Ukraine",
-      "text": "Отримали сертифікат третього рівня та увійшли до каталогу перевірених організацій платформи.",
-      "date": "Червень 2026",
-      "image": "/src/assets/media/doc-certificate-philanthropy.jpg",
-      "url": "https://www.instagram.com/p/DZu0FPJt3T7/"
+      "tag": "Для дорослих",
+      "title": "Стартував проєкт «Спільне коріння – спільне майбутнє»",
+      "text": "Протягом 4 місяців (листопада 2025 - лютого 2026) у селищі Лиманівка проводяться 20 заходів з м'якої соціалізації. Із березня охочі жителі віком від 18 років зможуть долучитись до інтенсиву з проєктного менеджменту та створити свої ініціативи для громади.",
+      "date": "Листопад 2026",
+      "image": "/src/assets/media/project-spilne-corinnia-announcement.webp",
+      "url": "https://www.facebook.com/share/p/1CBzRRTGQh/"
+    },
+    {
+      "tag": "Для дорослих",
+      "title": "«Спільно тут»: пів року творчості й нових навичок",
+      "text": "Цифрова грамотність, майстер-класи та активне дозвілля для жителів селища від 18 років.",
+      "image": "/src/assets/media/project-spilno-tut.jpg",
+      "url": "https://www.instagram.com/reel/DTVbItDiCgR/"
     },
     {
       "tag": "Ініціатива",
@@ -23,11 +30,12 @@
       "url": "https://www.facebook.com/share/p/1BzTkiazjq/"
     },
     {
-      "tag": "Для дорослих",
-      "title": "«Спільно тут»: пів року творчості й нових навичок",
-      "text": "Цифрова грамотність, майстер-класи та активне дозвілля для жителів селища від 18 років.",
-      "image": "/src/assets/media/project-spilno-tut.jpg",
-      "url": "https://www.instagram.com/reel/DTVbItDiCgR/"
+      "tag": "Розвиток",
+      "title": "Фонд успішно пройшов комплексну перевірку Philanthropy in Ukraine",
+      "text": "Отримали сертифікат третього рівня та увійшли до каталогу перевірених організацій платформи.",
+      "date": "Червень 2026",
+      "image": "/src/assets/media/doc-certificate-philanthropy.jpg",
+      "url": "https://www.instagram.com/p/DZu0FPJt3T7/"
     }
   ],
   "media": [
